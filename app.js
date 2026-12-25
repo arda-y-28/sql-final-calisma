@@ -417,6 +417,28 @@
         contentContainer.appendChild(sec);
       }
 
+      // YouTube Video Lessons
+      if (topic.videos && topic.videos.length) {
+        const sec = document.createElement("section");
+        sec.className = "section-block";
+        sec.innerHTML = `
+          <h3 class="section-title">🎥 Video Dersler (YouTube)</h3>
+          <div class="video-grid">
+            ${topic.videos.map((v) => `
+              <a class="video-card" href="${v.url}" target="_blank" rel="noopener noreferrer">
+                <span class="video-play-icon">▶</span>
+                <span class="video-info">
+                  <span class="video-title">${v.title}</span>
+                  <span class="video-channel">${v.channel}</span>
+                </span>
+                <span class="video-ext">↗</span>
+              </a>
+            `).join("")}
+          </div>
+        `;
+        contentContainer.appendChild(sec);
+      }
+
       // Schema visual
       if (topic.showSchema) {
         contentContainer.appendChild(renderSchemaSection());

@@ -702,6 +702,18 @@ window.SQL_TOPICS = [
         text: "Ürün fiyatı gelecekte değişse bile geçmiş siparişlerin tutarı bozulmasın diye sipariş anındaki BirimFiyat, SiparisDetay tablosuna kopyalanır."
       }
     ],
+    videos: [
+      {
+        title: "SQL Server Tablo Oluşturma, PK/FK/CHECK Kısıtları",
+        channel: "YouTube Türkçe Dersler",
+        url: "https://www.youtube.com/results?search_query=SQL+Server+CREATE+TABLE+PRIMARY+KEY+FOREIGN+KEY+CHECK+CONSTRAINT+T%C3%BCrk%C3%A7e"
+      },
+      {
+        title: "T-SQL WHILE Döngüsü ve SCOPE_IDENTITY() Kullanımı",
+        channel: "Gençay Yıldız / T-SQL Serisi",
+        url: "https://www.youtube.com/results?search_query=T-SQL+WHILE+d%C3%B6ng%C3%BCs%C3%BC+SCOPE_IDENTITY+T%C3%BCrk%C3%A7e"
+      }
+    ],
     showSchema: true
   },
   {
@@ -751,6 +763,18 @@ window.SQL_TOPICS = [
         title: "Sınav Tuzağı 2: @Param = NULL Yazılmaz!",
         text: "Opsiyonel parametre kontrolünde 'WHERE @KategoriID = NULL' daima FALSE döner. Mutlaka 'WHERE (@KategoriID IS NULL OR u.KategoriID = @KategoriID)' yazılmalıdır."
       }
+    ],
+    videos: [
+      {
+        title: "Stored Procedure, Parametreler ve OUTPUT Kullanımı",
+        channel: "Gençay Yıldız / Murat Yücedağ",
+        url: "https://www.youtube.com/results?search_query=SQL+Server+Stored+Procedure+OUTPUT+parametresi+T%C3%BCrk%C3%A7e"
+      },
+      {
+        title: "T-SQL TRY...CATCH ve THROW ile Hata Yönetimi",
+        channel: "YouTube Türkçe Dersler",
+        url: "https://www.youtube.com/results?search_query=T-SQL+TRY+CATCH+THROW+kullan%C4%B1m%C4%B1+T%C3%BCrk%C3%A7e"
+      }
     ]
   },
   {
@@ -781,6 +805,18 @@ window.SQL_TOPICS = [
         type: "warning",
         title: "RETURNS vs RETURN Farkı",
         text: "Fonksiyon başlığında tip bildirirken 'RETURNS' (S var), gövde içinde değer döndürürken 'RETURN' (S yok) yazılır. Inline TVF'de BEGIN...END bloğu kesinlikle yazılmaz!"
+      }
+    ],
+    videos: [
+      {
+        title: "Scalar & Inline Table-Valued Function (ITVF)",
+        channel: "Gençay Yıldız / SQL Server Eğitimleri",
+        url: "https://www.youtube.com/results?search_query=SQL+Server+Scalar+Inline+Table+Valued+Function+T%C3%BCrk%C3%A7e"
+      },
+      {
+        title: "Multi-Statement Table-Valued Function Örnekleri",
+        channel: "YouTube Türkçe Dersler",
+        url: "https://www.youtube.com/results?search_query=SQL+Server+Multi+Statement+Table+Valued+Function+T%C3%BCrk%C3%A7e"
       }
     ]
   },
@@ -825,6 +861,18 @@ window.SQL_TOPICS = [
         type: "danger",
         title: "En Sol Kolon Kuralı (Left-Most Prefix Rule)",
         text: "(KategoriID, BirimFiyat) bileşik indeksi varken WHERE BirimFiyat > 5000 sorgusu Index Seek YAPAMAZ! İlk kolon (KategoriID) filtrede olmadığı için Index Scan yapmak zorunda kalır."
+      }
+    ],
+    videos: [
+      {
+        title: "Clustered vs Non-Clustered & Covering Index (INCLUDE)",
+        channel: "Ömer Çolakoğlu / SQL Performans",
+        url: "https://www.youtube.com/results?search_query=SQL+Server+Clustered+Non-Clustered+Covering+Index+INCLUDE+T%C3%BCrk%C3%A7e"
+      },
+      {
+        title: "SARGable Sorgular, Execution Plan & Filtered Index",
+        channel: "YouTube Türkçe Dersler",
+        url: "https://www.youtube.com/results?search_query=SQL+Server+SARGable+Filtered+Index+T%C3%BCrk%C3%A7e"
       }
     ],
     playground: "index-analyzer"
@@ -872,6 +920,18 @@ window.SQL_TOPICS = [
         text: "Trigger içinde 'SELECT @UrunID = UrunID FROM INSERTED' yazmak toplu INSERT'te sadece 1 satırı işler, diğerlerini bozar. Daima JOIN ve aynı üründen birden fazla satır gelebileceği için GROUP BY (CTE) kullan!"
       }
     ],
+    videos: [
+      {
+        title: "AFTER & INSTEAD OF Trigger + INSERTED / DELETED",
+        channel: "Gençay Yıldız / Murat Yücedağ",
+        url: "https://www.youtube.com/results?search_query=SQL+Server+Trigger+AFTER+INSTEAD+OF+INSERTED+DELETED+T%C3%BCrk%C3%A7e"
+      },
+      {
+        title: "T-SQL Audit Log ve Soft-Delete Trigger Örnekleri",
+        channel: "YouTube Türkçe Dersler",
+        url: "https://www.youtube.com/results?search_query=SQL+Server+Trigger+Audit+Log+Soft+Delete+T%C3%BCrk%C3%A7e"
+      }
+    ],
     playground: "trigger-sim"
   },
   {
@@ -898,6 +958,18 @@ window.SQL_TOPICS = [
         type: "warning",
         title: "Nested Transaction Gerçeği",
         text: "İç içe 2 transaction'da içerideki COMMIT veriyi diske mühürlemez; sadece @@TRANCOUNT sayacını 2'den 1'e indirir. En dıştaki ROLLBACK içerideki COMMIT edilmiş işi bile iptal eder ve @@TRANCOUNT = 0 olur."
+      }
+    ],
+    videos: [
+      {
+        title: "Transaction, ACID, COMMIT/ROLLBACK ve @@TRANCOUNT",
+        channel: "Gençay Yıldız / Ömer Çolakoğlu",
+        url: "https://www.youtube.com/results?search_query=SQL+Server+Transaction+ACID+Commit+Rollback+T%C3%BCrk%C3%A7e"
+      },
+      {
+        title: "Isolation Levels, Dirty Read (NOLOCK) ve Deadlock",
+        channel: "YouTube Türkçe Dersler",
+        url: "https://www.youtube.com/results?search_query=SQL+Server+Isolation+Level+Dirty+Read+Deadlock+T%C3%BCrk%C3%A7e"
       }
     ],
     playground: "tx-sim"
