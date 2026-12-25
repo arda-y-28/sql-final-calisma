@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T-SQL Final Çalışma Rehberi & Kod Boşluk Doldurma</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="mobile-header">
+    <button id="menuToggle" class="icon-btn" aria-label="Menüyü aç">☰</button>
+    <div class="mobile-title">
+      <span class="brand-badge">SQL</span>
+      <span>T-SQL Final Rehberi</span>
+    </div>
+    <button id="themeToggleMobile" class="icon-btn" aria-label="Temayı değiştir">🌙</button>
+  </div>
+
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-logo">SQL</div>
+          <div class="brand-text">
+            <h1>T-SQL Final Rehberi</h1>
+            <p>Konu Özeti & Kod Boşluk Doldurma</p>
+          </div>
+          <button id="themeToggle" class="icon-btn" title="Karanlık / Aydınlık Mod" aria-label="Temayı değiştir">🌙</button>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Konu, komut veya tuzak ara... (ör: OUTPUT, SARGable)"
+            autocomplete="off"
+          />
+          <button id="clearSearch" class="clear-btn hidden" aria-label="Aramayı temizle">✕</button>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-head">
+            <span>Öğrenme İlerlemesi</span>
+            <strong id="progressText">0 / 8</strong>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="progress-foot">
+            <span class="offline-badge"><span class="dot"></span> Çevrimdışı Hazır</span>
+            <button id="resetProgress" class="text-btn">İlerlemeyi sıfırla</button>
+          </div>
+        </div>
+      </div>
+
+      <nav id="navList" class="nav-list" aria-label="Konu Listesi"></nav>
+
+      <div class="sidebar-footer">
+        <div class="exam-stat-mini">
+          <span>Boşluk Doldurma Skoru</span>
+          <strong id="sidebarExamScore">0 / 0 Doğru</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main id="mainContent" class="main-content">
+      <div id="contentContainer" class="content-container"></div>
+
+      <footer id="topicFooter" class="topic-footer">
+        <button id="prevTopicBtn" class="nav-btn">← Önceki Konu</button>
+        <button id="markCompleteBtn" class="complete-btn">Bu Konuyu Anladım ✓</button>
+        <button id="nextTopicBtn" class="nav-btn primary">Sonraki Konu →</button>
+      </footer>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="playgrounds.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
