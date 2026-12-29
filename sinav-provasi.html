@@ -1128,6 +1128,7 @@
       .replace(/;+$/, "")
       .replace(/\s+/g, " ")
       .replace(/\s*([=<>(),+\-*])\s*/g, "$1")
+      .replace(/[İıiI]/g, "I")
       .toUpperCase();
   }
 
