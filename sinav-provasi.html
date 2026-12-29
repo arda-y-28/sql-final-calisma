@@ -484,7 +484,24 @@
       <span class="stat-pill ok" id="scorePill">Doğru: 0 / 0</span>
       <span class="stat-pill" id="pctPill">%0 Tamamlandı</span>
     </div>
-    <button type="button" class="btn-reset" onclick="resetExam()">Tümünü Sıfırla</button>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn-reset" style="background:#0284c7;" onclick="toggleSchemaDrawer()">📋 Tablolar</button>
+      <button type="button" class="btn-reset" onclick="resetExam()">Tümünü Sıfırla</button>
+    </div>
+  </div>
+  <div id="schemaDrawer" style="display:none; position:sticky; top:54px; z-index:49; background:#f0f9ff; border:2px solid #0284c7; border-radius:10px; padding:10px 14px; margin-bottom:12px; box-shadow:0 10px 25px rgba(2,132,199,0.2); font-size:8.2pt;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <strong style="color:#0369a1; font-size:9pt;">📌 FinalTekrarDB — Tablolar &amp; Kolonlar</strong>
+      <button type="button" onclick="toggleSchemaDrawer()" style="background:#e0f2fe; border:1px solid #7dd3fc; border-radius:5px; padding:2px 8px; cursor:pointer; font-weight:700; color:#0369a1;">✕ Kapat</button>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:8px;">
+      <div style="background:#fff; border:1px solid #bae6fd; border-radius:6px; padding:6px 8px;"><strong>dbo.Kategoriler</strong><br><code>KategoriID</code> (INT, PK), <code>KategoriAdi</code> (NVARCHAR(100), UNIQUE)</div>
+      <div style="background:#fff; border:1px solid #bae6fd; border-radius:6px; padding:6px 8px;"><strong>dbo.Urunler</strong><br><code>UrunID</code> (INT, PK), <code>KategoriID</code> (FK), <code>UrunAdi</code> (NVARCHAR(150)), <code>BirimFiyat</code> (DECIMAL), <code>StokMiktari</code> (INT), <code>AktifMi</code> (BIT: 1/0)</div>
+      <div style="background:#fff; border:1px solid #bae6fd; border-radius:6px; padding:6px 8px;"><strong>dbo.Musteriler</strong><br><code>MusteriID</code> (INT, PK), <code>Ad</code>, <code>Soyad</code>, <code>Eposta</code> (UNIQUE), <code>Sehir</code>, <code>Bakiye</code> (DECIMAL), <code>KayitTarihi</code></div>
+      <div style="background:#fff; border:1px solid #bae6fd; border-radius:6px; padding:6px 8px;"><strong>dbo.Siparisler</strong><br><code>SiparisID</code> (INT, PK), <code>MusteriID</code> (FK), <code>SiparisTarihi</code> (DATETIME), <code>KargoUcreti</code> (DECIMAL), <code>Durum</code> (N'Tamamlandı' / N'İptal')</div>
+      <div style="background:#fff; border:1px solid #bae6fd; border-radius:6px; padding:6px 8px;"><strong>dbo.SiparisDetay</strong><br><code>DetayID</code> (INT, PK), <code>SiparisID</code> (FK), <code>UrunID</code> (FK), <code>Adet</code> (INT), <code>BirimFiyat</code> (DECIMAL)</div>
+      <div style="background:#fff; border:1px solid #bae6fd; border-radius:6px; padding:6px 8px;"><strong>dbo.UrunFiyatLog</strong><br><code>LogID</code> (INT, PK), <code>UrunID</code>, <code>EskiFiyat</code>, <code>YeniFiyat</code>, <code>DegistirenKullanici</code>, <code>DegismeTarihi</code></div>
+    </div>
   </div>
 
   <!-- ==================== RESMİ SINAV KAĞIDI BAŞLIĞI ==================== -->
@@ -1171,6 +1188,11 @@
     var box = btn.nextElementSibling;
     var isOpen = box.classList.toggle("open");
     btn.textContent = isOpen ? "🙈 Çözümü Gizle" : "💡 Çözümü ve Mantığını Göster";
+  }
+
+  function toggleSchemaDrawer() {
+    var d = document.getElementById("schemaDrawer");
+    d.style.display = (d.style.display === "none" || d.style.display === "") ? "block" : "none";
   }
 
   function resetExam() {
