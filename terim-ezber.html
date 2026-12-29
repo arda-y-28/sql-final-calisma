@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T-SQL Terim Ezberleme &amp; Hızlı Quiz</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --ok: #22c55e;
+    --ok-bg: rgba(34, 197, 94, 0.16);
+    --bad: #ef4444;
+    --bad-bg: rgba(239, 68, 68, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top, #1e293b 0%, #0f172a 65%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 14px 40px;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 720px;
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 1.15rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand span {
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stats {
+    display: flex;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .pill {
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .pill.ok { border-color: #22c55e; color: #86efac; }
+
+  .filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .f-btn {
+    background: #1e293b;
+    color: var(--muted);
+    border: 1px solid #334155;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .f-btn.active, .f-btn:hover {
+    background: #0284c7;
+    color: #fff;
+    border-color: #38bdf8;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 7px;
+    background: #1e293b;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #22c55e);
+    transition: width 0.25s ease;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--card-border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .q-text {
+    font-size: 1.14rem;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+  }
+  .q-text code {
+    background: #0f172a;
+    color: #fde047;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 0.96rem;
+    border: 1px solid #334155;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt-btn {
+    background: #0f172a;
+    color: var(--text);
+    border: 1.5px solid #334155;
+    border-radius: 11px;
+    padding: 13px 15px;
+    text-align: left;
+    font-size: 0.96rem;
+    line-height: 1.45;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    transition: all 0.15s ease;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: #172554;
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-letter {
+    background: #1e293b;
+    color: var(--accent);
+    font-weight: 800;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.85rem;
+  }
+  .opt-btn.correct {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+  }
+  .opt-btn.correct .opt-letter {
+    background: var(--ok);
+    color: #052e16;
+  }
+  .opt-btn.wrong {
+    background: var(--bad-bg);
+    border-color: var(--bad);
+  }
+  .opt-btn.wrong .opt-letter {
+    background: var(--bad);
+    color: #fff;
+  }
+
+  .feedback {
+    display: none;
+    margin-top: 16px;
+    padding: 13px 15px;
+    border-radius: 11px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .feedback.show { display: block; animation: fadeIn 0.18s ease; }
+  .feedback.ok { background: var(--ok-bg); border: 1px solid var(--ok); color: #dcfce7; }
+  .feedback.bad { background: var(--bad-bg); border: 1px solid var(--bad); color: #fee2e2; }
+
+  .next-row {
+    margin-top: 16px;
+    display: none;
+    justify-content: flex-end;
+  }
+  .next-row.show { display: flex; }
+  .btn-next {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 22px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-next:hover { filter: brightness(1.1); }
+
+  .result-box {
+    text-align: center;
+    padding: 14px 6px;
+  }
+  .result-box h2 { margin: 0 0 8px; font-size: 1.5rem; }
+  .result-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">🧠 <span>T-SQL Terim Ezberleme</span></div>
+    <div class="stats">
+      <div class="pill" id="qCountPill">1 / 22</div>
+      <div class="pill ok" id="scorePill">Doğru: 0</div>
+    </div>
+  </div>
+
+  <div class="filters" id="filterBar">
+    <button class="f-btn active" onclick="setCategory('Tümü', this)">Tümü (22)</button>
+    <button class="f-btn" onclick="setCategory('SP', this)">Stored Procedure</button>
+    <button class="f-btn" onclick="setCategory('UDF', this)">Fonksiyonlar (UDF)</button>
+    <button class="f-btn" onclick="setCategory('Index', this)">Index</button>
+    <button class="f-btn" onclick="setCategory('Trigger', this)">Trigger</button>
+    <button class="f-btn" onclick="setCategory('Transaction', this)">Transaction</button>
+  </div>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="card" id="quizCard"></div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    cat: "SP",
+    q: "Saklı yordam içinde <code>SET NOCOUNT ON;</code> yazmanın temel amacı nedir?",
+    opts: [
+      "Her INSERT/UPDATE/DELETE sonrası istemciye giden '(x rows affected)' mesajını kapatıp ağ trafiğini azaltmak",
+      "Prosedür içindeki tüm hataları otomatik olarak yoksaymak",
+      "Tablodaki satırların silinmesini engellemek",
+      "Sorgunun sadece ilk 10 satırı getirmesini sağlamak"
+    ],
+    ans: 0,
+    exp: "SET NOCOUNT ON, gereksiz satır sayısı bilgi paketlerini kapatır; özellikle C#/ADO.NET gibi uygulamalarda performansı artırır."
+  },
+  {
+    cat: "SP",
+    q: "Kendi yazdığımız prosedürlerde neden <code>sp_</code> yerine <code>usp_</code> öneki tercih edilir?",
+    opts: [
+      "sp_ ile başlayan prosedürler SQL Server'da derlenemez",
+      "SQL Server sp_ ile başlayan prosedürü önce aktif veritabanında değil, master veritabanında arar",
+      "usp_ öneki prosedüre otomatik yönetici yetkisi verir",
+      "sp_ sadece tablolar için kullanılır"
+    ],
+    ans: 1,
+    exp: "sp_ sistem prosedürlerine aittir. SQL Server sp_ görünce her seferinde master veritabanına bakar; bu da ekstra maliyet ve isim çakışması yaratır."
+  },
+  {
+    cat: "SP",
+    q: "Bir Stored Procedure'den dışarıya 1 veya 2 özet değer (ör. toplam sipariş sayısı) döndürmek için parametreye ne yazılır?",
+    opts: ["RETURN", "OUTPUT", "EXPORT", "STATIC"],
+    ans: 1,
+    exp: "Parametre tanımında ve EXEC çağrısında OUTPUT (kısaca OUT) yazılarak prosedürden dışarı değer aktarılır."
+  },
+  {
+    cat: "SP",
+    q: "<code>WHERE (@KategoriID = NULL OR ...)</code> yazımı neden hatalıdır, doğrusu nedir?",
+    opts: [
+      "SQL'de NULL eşitlik (=) ile kontrol edilemez; doğrusu @KategoriID IS NULL olmalıdır",
+      "OR yerine AND yazılmalıdır",
+      "NULL yerine 0 yazılmalıdır",
+      "Parantez kullanılmamalıdır"
+    ],
+    ans: 0,
+    exp: "SQL'de hiçbir şey NULL'a eşit değildir. Boş kontrolü her zaman IS NULL veya IS NOT NULL ile yapılır."
+  },
+  {
+    cat: "SP",
+    q: "Aynı oturum ve aynı kapsam (scope) içinde az önce eklenen son <code>IDENTITY</code> değerini güvenle almak için hangisi kullanılır?",
+    opts: ["@@IDENTITY", "SCOPE_IDENTITY()", "IDENT_CURRENT()", "NEWID()"],
+    ans: 1,
+    exp: "SCOPE_IDENTITY() sadece mevcut oturum ve mevcut prosedür/kapsamdaki son ID'yi alır; trigger'ların ürettiği ID'lerle karışmaz."
+  },
+  {
+    cat: "UDF",
+    q: "User-Defined Function (UDF) içinde neden <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> ve <code>TRY...CATCH</code> kullanılamaz?",
+    opts: [
+      "Fonksiyonlar SELECT/WHERE içinde çalıştığı için veritabanında kalıcı değişiklik (yan etki) yapmaları yasaktır",
+      "Fonksiyonlar sadece metin döndürebilir",
+      "SQL Server fonksiyonları derlemez",
+      "Sadece admin yetkisiyle kullanılabilir"
+    ],
+    ans: 0,
+    exp: "UDF'ler salt okunur hesaplama araçlarıdır; yan etki riski ve sorgu optimizasyonu güvenliği için DML ve Transaction/TRY...CATCH yasaktır."
+  },
+  {
+    cat: "UDF",
+    q: "Büyük tablolarda <code>Inline TVF</code> mi yoksa <code>Multi-Statement TVF</code> mi daha hızlıdır ve neden?",
+    opts: [
+      "Multi-Statement TVF daha hızlıdır çünkü @Tablo değişkeni kullanır",
+      "Inline TVF daha hızlıdır çünkü Optimizer sorguyu ana sorguyla birleştirip (inline edip) indeksleri kullanabilir",
+      "İkisi de aynı hızdadır",
+      "Multi-Statement TVF indeks oluşturur"
+    ],
+    ans: 1,
+    exp: "Inline TVF tek bir RETURN (SELECT ...) içerir ve indeksleri kullanır. Multi-Statement TVF'deki @Tablo değişkeni için istatistik tutulmaz, yavaş kalır."
+  },
+  {
+    cat: "UDF",
+    q: "Inline Table-Valued Function (ITVF) yazarken hangisi <strong>KESİNLİKLE</strong> kullanılmaz?",
+    opts: ["RETURNS TABLE", "AS RETURN (...)", "BEGIN ... END bloğu", "Parametre parantezi"],
+    ans: 2,
+    exp: "ITVF doğrudan AS RETURN ( SELECT ... ); şeklinde yazılır; BEGIN ... END bloğu sadece Scalar UDF ve Multi-Statement TVF'de vardır."
+  },
+  {
+    cat: "Index",
+    q: "Bir tabloda en fazla kaç adet <code>Clustered Index</code> olabilir ve hiç Clustered Index olmayan tabloya ne denir?",
+    opts: [
+      "Sınırsız olabilir / B-Tree",
+      "En fazla 1 adet / Heap (Yığın)",
+      "En fazla 2 adet / View",
+      "En fazla 1 adet / Key Lookup"
+    ],
+    ans: 1,
+    exp: "Clustered Index verinin diskteki fiziksel sırasını belirlediği için tabloda en fazla 1 tane olur. Yoksa tablo Heap (Yığın) yapısındadır."
+  },
+  {
+    cat: "Index",
+    q: "Non-Clustered Index aranan tüm kolonları içermediğinde SQL Server'ın ana tabloya geri dönüp eksik kolonları okumasına ne denir?",
+    opts: ["Table Scan", "Key Lookup", "Deadlock", "Dirty Read"],
+    ans: 1,
+    exp: "Key Lookup (Random I/O) maliyeti oluşturur. Bunu sıfırlamak için eksik kolonlar INCLUDE(...) ile indekse eklenir (Covering Index)."
+  },
+  {
+    cat: "Index",
+    q: "<code>(KategoriID, BirimFiyat)</code> bileşik indeksi varken <code>WHERE BirimFiyat &gt; 5000</code> sorgusu neden Index Seek yapamaz?",
+    opts: [
+      "En Sol Kolon Kuralı (Left-Most Prefix): İlk kolon olan KategoriID filtrede yok",
+      "BirimFiyat sayısal olduğu için indekslenemez",
+      "Büyüktür (>) işareti indeksi bozar",
+      "Tabloda 1000'den az satır var"
+    ],
+    ans: 0,
+    exp: "Bileşik indeks önce ilk kolona göre dizilir. İlk kolon filtrede yoksa motor hedefe atlayamaz (Seek), tüm yaprakları tarar (Index Scan)."
+  },
+  {
+    cat: "Index",
+    q: "<code>WHERE YEAR(SiparisTarihi) = 2026</code> yazımı neden kötüdür (SARGable değildir)?",
+    opts: [
+      "YEAR() fonksiyonu hata verir",
+      "Kolon fonksiyon içine alındığı için indeks kullanılamaz (Index Scan olur); bunun yerine tarih aralığı (>= ve <) yazılmalıdır",
+      "2026 yılı tırnak içinde yazılmalıdır",
+      "Sadece Clustered Index ile çalışır"
+    ],
+    ans: 1,
+    exp: "SARGable kuralı: Filtrelenen kolonu fonksiyon içine sokma! SiparisTarihi >= '2026-01-01' AND SiparisTarihi < '2027-01-01' yazarak Index Seek sağla."
+  },
+  {
+    cat: "Index",
+    q: "Sadece <code>Durum = N'İptal'</code> olan (~%10) kayıtları indeksleyip diskten tasarruf eden indeks türü nedir?",
+    opts: ["Clustered Index", "Unique Index", "Filtered Index", "Full-Text Index"],
+    ans: 2,
+    exp: "CREATE NONCLUSTERED INDEX ... WHERE Durum = N'İptal' şeklinde tanımlanan Filtered Index sadece koşulu sağlayan satırları indeksler."
+  },
+  {
+    cat: "Index",
+    q: "<code>SET STATISTICS IO ON;</code> çıktısındaki <code>logical reads</code> neyi ifade eder?",
+    opts: [
+      "Sorgunun RAM (Buffer Pool) üzerinden okuduğu toplam 8 KB sayfa (Page) sayısını",
+      "Diske yazılan satır sayısını",
+      "Sorgunun kaç saniye sürdüğünü",
+      "Kullanıcı sayısını"
+    ],
+    ans: 0,
+    exp: "logical reads ne kadar düşükse sorgu o kadar az sayfa okumuştur (iyi bir indeks yüzlerden tek hanelere düşürür)."
+  },
+  {
+    cat: "Trigger",
+    q: "Bir tabloda <code>UPDATE</code> işlemi çalıştığında <code>INSERTED</code> ve <code>DELETED</code> bellek tablolarının durumu ne olur?",
+    opts: [
+      "Sadece INSERTED dolu olur",
+      "Sadece UPDATED tablosu dolu olur",
+      "Her ikisi de dolu olur (DELETED = eski değer, INSERTED = yeni değer)",
+      "İkisi de boş olur"
+    ],
+    ans: 2,
+    exp: "SQL Server'da UPDATED diye bir tablo yoktur. UPDATE işleminde eski veri DELETED'da, yeni veri INSERTED'da tutulur."
+  },
+  {
+    cat: "Trigger",
+    q: "Çok tablolu (JOIN içeren) bir <code>VIEW</code> üzerine hangi tür trigger tanımlanabilir?",
+    opts: ["Sadece AFTER trigger", "Sadece INSTEAD OF trigger", "Her ikisi de", "Hiçbiri"],
+    ans: 1,
+    exp: "SQL Server, View üzerinde AFTER trigger oluşturulmasına izin vermez; yalnızca INSTEAD OF trigger tanımlanabilir."
+  },
+  {
+    cat: "Trigger",
+    q: "Trigger'lar satır başına değil komut (Statement) başına çalışır. Toplu işlemlerde veri kaçırmamak için ne yapılmalıdır?",
+    opts: [
+      "Tekil değişken (SELECT @id = id FROM INSERTED) kullanılmalıdır",
+      "Daima JOIN / GROUP BY tabanlı (Set-Based) yazılmalıdır",
+      "SET NOCOUNT OFF yapılmalıdır",
+      "ROLLBACK kullanılmamalıdır"
+    ],
+    ans: 1,
+    exp: "Tek komutta 100 satır eklendiğinde INSERTED içinde 100 satır olur. Tek değişkene atama yapmak yerine JOIN ve GROUP BY kullanılmalıdır."
+  },
+  {
+    cat: "Transaction",
+    q: "<code>CATCH</code> bloğunda doğrudan <code>ROLLBACK TRANSACTION;</code> yazmak yerine neden <code>IF XACT_STATE() &lt;&gt; 0</code> kontrolü yapılır?",
+    opts: [
+      "Açık bir transaction yokken (0) ROLLBACK çağırmak SQL Server'da Error 3903 hatası üretir",
+      "ROLLBACK komutunu hızlandırmak için",
+      "Sadece COMMIT yapabilmek için",
+      "Deadlock oluşturmak için"
+    ],
+    ans: 0,
+    exp: "XACT_STATE() = 1 (aktif) veya -1 (bozulmuş) ise ROLLBACK yapılır; 0 ise açık transaction yoktur."
+  },
+  {
+    cat: "Transaction",
+    q: "Başka bir işlemin henüz <code>COMMIT</code> etmediği (geri alma ihtimali olan) geçici veriyi okumaya ne denir ve hangi ipucu buna izin verir?",
+    opts: [
+      "Key Lookup / INCLUDE",
+      "Dirty Read / READ UNCOMMITTED (WITH (NOLOCK))",
+      "Deadlock / UPDLOCK",
+      "Heap / Table Scan"
+    ],
+    ans: 1,
+    exp: "WITH (NOLOCK) kilitleri yok saydığı için henüz onaylanmamış kirli veriyi (Dirty Read) okur; finansal ekranlarda tehlikelidir."
+  },
+  {
+    cat: "Transaction",
+    q: "İç içe (Nested) 2 transaction'da içerideki <code>COMMIT</code>, en dıştaki <code>ROLLBACK</code> yapılırsa <code>@@TRANCOUNT</code> kaç olur ve veri kalıcı olur mu?",
+    opts: [
+      "@@TRANCOUNT = 1 olur ve içerideki veri kalıcı olur",
+      "@@TRANCOUNT = 0 olur ve içerideki COMMIT edilmiş ekleme dahi tamamen geri alınır",
+      "@@TRANCOUNT = 2 olur",
+      "Hata verir"
+    ],
+    ans: 1,
+    exp: "İçerideki COMMIT sadece sayacı 2'den 1'e düşürür, diske yazmaz. En dıştaki ROLLBACK tüm işlem ağacını iptal eder."
+  },
+  {
+    cat: "Transaction",
+    q: "İki kullanıcı aynı anda birbirine (1→2 ve 2→1) transfer yaparken <code>Deadlock (Hata 1205)</code> oluşmaması için ne yapılmalıdır?",
+    opts: [
+      "WITH (NOLOCK) kullanılmalıdır",
+      "Tüm işlemlerde satırlar artan ID sırasıyla (önce küçük ID, sonra büyük ID) kilitlenmelidir",
+      "TRY...CATCH silinmelidir",
+      "Clustered Index kaldırılmalıdır"
+    ],
+    ans: 1,
+    exp: "Kaynakları her zaman aynı yönde (artan ID sırasıyla) kilitlemek ters yönlü kilit çakışmasını (Deadlock) önler."
+  },
+  {
+    cat: "Transaction",
+    q: "<code>ACID</code> ilkelerinden <strong>Durability</strong> (Kalıcılık) neyi ifade eder?",
+    opts: [
+      "Tüm adımların ya hep birlikte tamamlanması ya da geri alınmasını",
+      "COMMIT sonrası elektrik kesilse bile Transaction Log (.ldf) ile verinin kalıcı olmasını",
+      "Eşzamanlı işlemlerin birbirinin ara verisini görmemesini",
+      "PK/FK kısıtlarının korunmasını"
+    ],
+    ans: 1,
+    exp: "Atomicity (Ya hep ya hiç), Consistency (Kısıt/denge), Isolation (Yalıtım), Durability (.ldf WAL ile kalıcılık)."
+  }
+];
+
+let currentCat = "Tümü";
+let pool = [...QUESTIONS];
+let idx = 0;
+let score = 0;
+let wrongList = [];
+let answered = false;
+
+function setCategory(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  pool = cat === "Tümü" ? [...QUESTIONS] : QUESTIONS.filter(q => q.cat === cat);
+  idx = 0;
+  score = 0;
+  wrongList = [];
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const card = document.getElementById("quizCard");
+  document.getElementById("scorePill").textContent = "Doğru: " + score;
+
+  if (idx >= pool.length) {
+    document.getElementById("qCountPill").textContent = "Bitti!";
+    document.getElementById("progressFill").style.width = "100%";
+    const pct = Math.round((score / pool.length) * 100);
+    card.innerHTML = `
+      <div class="result-box">
+        <h2>🎉 Tur Tamamlandı!</h2>
+        <p style="color:#cbd5e1; font-size:1.05rem;">
+          <strong>${pool.length}</strong> sorudan <strong>${score}</strong> doğru yaptın (<strong>%${pct}</strong>).
+        </p>
+        <div class="result-actions">
+          ${wrongList.length > 0 ? `<button class="btn-next" style="background:#d97706;" onclick="retryWrong()">🔁 Yanlışlarımı Tekrarla (${wrongList.length})</button>` : ""}
+          <button class="btn-next" onclick="restartAll()">🔄 Baştan Başla</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const item = pool[idx];
+  document.getElementById("qCountPill").textContent = (idx + 1) + " / " + pool.length;
+  document.getElementById("progressFill").style.width = Math.round((idx / pool.length) * 100) + "%";
+
+  const letters = ["A", "B", "C", "D"];
+  let optsHtml = item.opts.map((opt, i) => `
+    <button type="button" class="opt-btn" onclick="choose(${i}, this)">
+      <span class="opt-letter">${letters[i]}</span>
+      <span>${opt}</span>
+    </button>
+  `).join("");
+
+  card.innerHTML = `
+    <div class="q-meta">
+      <span>${item.cat}</span>
+      <span>Soru ${idx + 1}</span>
+    </div>
+    <div class="q-text">${item.q}</div>
+    <div class="options">${optsHtml}</div>
+    <div class="feedback" id="fbBox"></div>
+    <div class="next-row" id="nextRow">
+      <button type="button" class="btn-next" onclick="nextQuestion()">
+        ${idx + 1 < pool.length ? "Sonraki Soru →" : "Sonucu Gör →"}
+      </button>
+    </div>
+  `;
+}
+
+function choose(choiceIdx, btn) {
+  if (answered) return;
+  answered = true;
+  const item = pool[idx];
+  const btns = document.querySelectorAll(".opt-btn");
+  btns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById("fbBox");
+  if (choiceIdx === item.ans) {
+    btn.classList.add("correct");
+    score++;
+    document.getElementById("scorePill").textContent = "Doğru: " + score;
+    fb.className = "feedback show ok";
+    fb.innerHTML = "<strong>✅ Doğru!</strong> " + item.exp;
+  } else {
+    btn.classList.add("wrong");
+    btns[item.ans].classList.add("correct");
+    wrongList.push(item);
+    fb.className = "feedback show bad";
+    fb.innerHTML = "<strong>❌ Yanlış.</strong> " + item.exp;
+  }
+  document.getElementById("nextRow").classList.add("show");
+}
+
+function nextQuestion() {
+  idx++;
+  renderQuestion();
+}
+
+function retryWrong() {
+  pool = [...wrongList];
+  idx = 0;
+  score = 0;
+  wrongList = [];
+  renderQuestion();
+}
+
+function restartAll() {
+  pool = currentCat === "Tümü" ? [...QUESTIONS] : QUESTIONS.filter(q => q.cat === currentCat);
+  idx = 0;
+  score = 0;
+  wrongList = [];
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
