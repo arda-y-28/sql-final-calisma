@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>T-SQL Final Sınavı Provası — Boşluk Doldurmalı Gerçek Sınav Kağıdı</title>
+<style>
+  @page {
+    size: A4;
+    margin: 12mm 13mm;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    font-size: 9.4pt;
+    line-height: 1.45;
+  }
+
+  /* RESMİ SINAV BAŞLIĞI */
+  .exam-header {
+    border: 2px solid #0f172a;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 11px;
+  }
+  .exam-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .exam-banner h1 {
+    margin: 0;
+    font-size: 14.5pt;
+    letter-spacing: 0.2px;
+  }
+  .exam-banner .sub {
+    font-size: 8.6pt;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+  .exam-badge {
+    background: #f59e0b;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 8.5pt;
+    padding: 5px 11px;
+    border-radius: 999px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .student-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 0.8fr 0.7fr;
+    border-top: 1.5px solid #0f172a;
+    background: #f8fafc;
+    font-size: 8.6pt;
+  }
+  .student-cell {
+    padding: 7px 10px;
+    border-right: 1px solid #cbd5e1;
+  }
+  .student-cell:last-child {
+    border-right: none;
+  }
+  .student-cell strong {
+    color: #334155;
+    display: block;
+    font-size: 7.6pt;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  /* ŞEMA HATIRLATMA KUTUSU */
+  .schema-bar {
+    background: #f0f9ff;
+    border: 1.5px solid #bae6fd;
+    border-left: 5px solid #0284c7;
+    border-radius: 8px;
+    padding: 8px 11px;
+    margin-bottom: 11px;
+    font-size: 8.4pt;
+  }
+  .schema-bar .title {
+    font-weight: 800;
+    color: #0369a1;
+    margin-bottom: 3px;
+    font-size: 8.8pt;
+  }
+  .schema-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 12px;
+    color: #1e293b;
+  }
+
+  .notice {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 7px;
+    padding: 6px 10px;
+    margin-bottom: 11px;
+    font-size: 8.4pt;
+    color: #78350f;
+  }
+
+  /* BÖLÜM BAŞLIĞI */
+  .section-title {
+    background: #1e293b;
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-weight: 800;
+    font-size: 9.8pt;
+    margin: 10px 0 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .section-title span {
+    font-size: 8.2pt;
+    font-weight: 600;
+    color: #93c5fd;
+  }
+
+  /* SORU KARTI */
+  .q-card {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 13px;
+    margin-bottom: 10px;
+    background: #ffffff;
+    break-inside: avoid;
+  }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid #e2e8f0;
+    padding-bottom: 6px;
+    margin-bottom: 7px;
+    gap: 8px;
+  }
+  .q-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .q-num {
+    background: #1d4ed8;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 8.8pt;
+    padding: 3px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .q-topic {
+    font-weight: 700;
+    font-size: 9.8pt;
+    color: #0f172a;
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .lvl {
+    font-size: 7.5pt;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .lvl-easy { background: #dcfce7; color: #166534; }
+  .lvl-mid  { background: #fef3c7; color: #92400e; }
+  .lvl-hard { background: #fee2e2; color: #991b1b; }
+  .pts {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-weight: 800;
+    font-size: 8pt;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  .q-desc {
+    margin: 0 0 8px;
+    font-size: 9.1pt;
+    color: #1e293b;
+  }
+
+  /* KOD KUTUSU (AÇIK TEMA - KALEMLE YAZMAYA UYGUN) */
+  .sql-box {
+    background: #f8fafc;
+    border: 1.5px solid #94a3b8;
+    border-left: 4px solid #1d4ed8;
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+    font-size: 8.3pt;
+    line-height: 1.72;
+    color: #0f172a;
+    white-space: pre-wrap;
+  }
+  .kw { color: #1d4ed8; font-weight: 700; }
+  .cm { color: #64748b; font-style: italic; }
+  .str { color: #047857; }
+
+  /* ETKİLEŞİMLİ BOŞLUK INPUTLARI */
+  .blank-input {
+    display: inline-block;
+    background: #ffffff;
+    border: 1.5px dashed #dc2626;
+    border-bottom: 2px solid #dc2626;
+    border-radius: 5px;
+    padding: 2px 7px;
+    margin: 2px 2px;
+    min-width: 110px;
+    color: #0f172a;
+    font-weight: 700;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 8.4pt;
+    line-height: 1.35;
+    outline: none;
+    transition: all 0.18s ease;
+    vertical-align: middle;
+  }
+  .blank-input::placeholder {
+    color: #dc2626;
+    opacity: 0.75;
+    font-weight: 800;
+  }
+  .blank-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    background: #f8fafc;
+  }
+  .blank-input.correct {
+    background: #dcfce7 !important;
+    border: 1.5px solid #16a34a !important;
+    border-bottom: 2px solid #15803d !important;
+    color: #14532d !important;
+  }
+  .w-sm  { width: 95px; }
+  .w-md  { width: 165px; }
+  .w-lg  { width: 255px; }
+  .w-xl  { width: 350px; }
+
+  /* ÜST CANLI SKOR ÇUBUĞU */
+  .live-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 50;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 9px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+    font-size: 8.8pt;
+  }
+  .live-stats {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: rgba(255, 255, 255, 0.14);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .stat-pill.ok {
+    background: #16a34a;
+    color: #ffffff;
+  }
+  .btn-reset {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 5px 11px;
+    font-size: 8.2pt;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-reset:hover { background: #dc2626; }
+
+  /* AÇILIR ÇÖZÜM BUTONU VE PANELİ */
+  .explain-wrap {
+    margin-top: 9px;
+  }
+  .btn-explain {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1.5px solid #93c5fd;
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-size: 8.5pt;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .btn-explain:hover {
+    background: #dbeafe;
+    border-color: #3b82f6;
+  }
+  .explain-box {
+    display: none;
+    margin-top: 8px;
+    background: #f0fdf4;
+    border: 1.5px solid #86efac;
+    border-left: 5px solid #16a34a;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 8.6pt;
+    color: #1e293b;
+  }
+  .explain-box.open {
+    display: block;
+    animation: slideDown 0.18s ease-out;
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .short-input {
+    width: 100%;
+    border: 1px dashed #94a3b8;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 8.6pt;
+    margin-top: 4px;
+    outline: none;
+  }
+  .short-input:focus {
+    border-color: #2563eb;
+    background: #f8fafc;
+  }
+  @media print {
+    .live-bar, .btn-explain { display: none !important; }
+  }
+
+  /* YAZILI CEVAP SATIRLARI */
+  .write-lines {
+    margin-top: 7px;
+    background: #fff;
+    border: 1px dashed #94a3b8;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 8.6pt;
+  }
+  .line-row {
+    border-bottom: 1px dotted #94a3b8;
+    height: 19px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: flex-end;
+    color: #475569;
+    font-weight: 600;
+    font-size: 8.2pt;
+  }
+
+  code {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 8.4pt;
+    background: #f1f5f9;
+    color: #be123c;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  /* CEVAP ANAHTARI STİLLERİ */
+  .ans-header {
+    background: linear-gradient(135deg, #065f46 0%, #0284c7 100%);
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 11px;
+    margin-bottom: 11px;
+  }
+  .ans-header h2 {
+    margin: 0 0 3px;
+    font-size: 15pt;
+  }
+  .ans-header p {
+    margin: 0;
+    font-size: 8.9pt;
+    color: #d1fae5;
+  }
+
+  .ans-card {
+    border: 1.5px solid #cbd5e1;
+    border-left: 5px solid #059669;
+    border-radius: 9px;
+    padding: 8px 11px;
+    margin-bottom: 8px;
+    background: #ffffff;
+    break-inside: avoid;
+    font-size: 8.6pt;
+  }
+  .ans-card h3 {
+    margin: 0 0 5px;
+    font-size: 9.4pt;
+    color: #065f46;
+    display: flex;
+    justify-content: space-between;
+  }
+  .ans-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .ans-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 3px 7px;
+  }
+  .ans-tag {
+    display: inline-block;
+    background: #dc2626;
+    color: #fff;
+    font-weight: 800;
+    font-size: 7.5pt;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-right: 5px;
+    font-family: Consolas, monospace;
+  }
+  .ans-code {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-weight: 700;
+    color: #0f172a;
+    background: #dcfce7;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .why {
+    color: #475569;
+    font-size: 8.1pt;
+    margin-left: 4px;
+  }
+  .trap-note {
+    margin-top: 5px;
+    background: #fffbeb;
+    border-left: 3px solid #d97706;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 8.1pt;
+    color: #78350f;
+  }
+</style>
+</head>
+<body>
+
+  <div class="live-bar">
+    <div class="live-stats">
+      <span>⚡ <strong>Etkileşimli Sınav Modu</strong></span>
+      <span class="stat-pill ok" id="scorePill">Doğru: 0 / 0</span>
+      <span class="stat-pill" id="pctPill">%0 Tamamlandı</span>
+    </div>
+    <button type="button" class="btn-reset" onclick="resetExam()">Tümünü Sıfırla</button>
+  </div>
+
+  <!-- ==================== RESMİ SINAV KAĞIDI BAŞLIĞI ==================== -->
+  <div class="exam-header">
+    <div class="exam-banner">
+      <div>
+        <h1>VERİTABANI YÖNETİM SİSTEMLERİ (T-SQL) — FİNAL SINAVI PROVASI</h1>
+        <div class="sub">Veritabanı Ortamı: <strong>FinalTekrarDB</strong> &nbsp;|&nbsp; Soru Tipi: Kod Tamamlama (Boşluk Doldurma) + Kısa Teknik Analiz</div>
+      </div>
+      <div class="exam-badge">SÜRE: 75 DK<br>TOPLAM: 100 PUAN</div>
+    </div>
+    <div class="student-grid">
+      <div class="student-cell"><strong>Adı Soyadı</strong>............................................................</div>
+      <div class="student-cell"><strong>Öğrenci No</strong>........................................</div>
+      <div class="student-cell"><strong>İmza</strong>............................</div>
+      <div class="student-cell"><strong>Aldığı Not</strong>........ / 100</div>
+    </div>
+  </div>
+
+  <!-- VERİTABANI ŞEMASI ÖZETİ -->
+  <div class="schema-bar">
+    <div class="title">📌 FinalTekrarDB Tablo Şeması (Tüm sorularda aşağıdaki tablo ve kolon isimlerini kullanınız)</div>
+    <div class="schema-list">
+      <div>• <strong>dbo.Kategoriler</strong> (<u>KategoriID</u>, KategoriAdi)</div>
+      <div>• <strong>dbo.Siparisler</strong> (<u>SiparisID</u>, MusteriID, SiparisTarihi, KargoUcreti, Durum)</div>
+      <div>• <strong>dbo.Urunler</strong> (<u>UrunID</u>, KategoriID, UrunAdi, BirimFiyat, StokMiktari, AktifMi)</div>
+      <div>• <strong>dbo.SiparisDetay</strong> (<u>DetayID</u>, SiparisID, UrunID, Adet, BirimFiyat)</div>
+      <div>• <strong>dbo.Musteriler</strong> (<u>MusteriID</u>, Ad, Soyad, Eposta, Sehir, Bakiye, KayitTarihi)</div>
+      <div>• <strong>dbo.UrunFiyatLog</strong> (<u>LogID</u>, UrunID, EskiFiyat, YeniFiyat, DegistirenKullanici, DegismeTarihi)</div>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>✍️ Sınav Yönergesi:</strong> Kod blokları içinde <code>[1] _________</code> şeklinde numaralandırılmış kırmızı kesikli boşlukları T-SQL sözdizimine uygun olarak doldurunuz. Önce kendiniz çözünüz; detaylı çözümler ve hocanın puan kırma tuzakları <strong>son sayfalardaki Cevap Anahtarı</strong> bölümündedir.
+  </div>
+
+  <!-- ==================== BÖLÜM 1: STORED PROCEDURE ==================== -->
+  <div class="section-title">
+    BÖLÜM 1 — Stored Procedure (Saklı Yordamlar)
+    <span>2 Soru · Toplam 20 Puan</span>
+  </div>
+
+  <!-- SORU 1 -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-left">
+        <span class="q-num">SORU 1</span>
+        <span class="q-topic">Opsiyonel Parametreli Ürün Arama Prosedürü (usp_UrunAra)</span>
+      </div>
+      <div class="q-meta">
+        <span class="lvl lvl-mid">Orta</span>
+        <span class="pts">10 Puan</span>
+      </div>
+    </div>
+    <p class="q-desc">
+      Opsiyonel <code>@KategoriID</code> ve <code>@MinFiyat</code> parametreleri alarak ürünleri listeleyen, parametre <code>NULL</code> gönderilirse ilgili filtreyi devre dışı bırakan (atlayan) saklı yordamdaki boşlukları doldurunuz ve sadece minimum fiyatı <code>10000</code> olan ürünler için çalıştırınız.
+    </p>
+    <div class="sql-box"><span class="kw">CREATE OR ALTER PROCEDURE</span> dbo.usp_UrunAra
+    @KategoriID INT = <input type="text" class="blank-input w-sm" data-ans="NULL" placeholder="[1]" autocomplete="off" spellcheck="false">,
+    @MinFiyat DECIMAL(10,2) = <input type="text" class="blank-input w-sm" data-ans="NULL" placeholder="[2]" autocomplete="off" spellcheck="false">
+<span class="kw">AS</span>
+<span class="kw">BEGIN</span>
+    <input type="text" class="blank-input w-md" data-ans="SET NOCOUNT ON|SET NOCOUNT ON;" placeholder="[3]" autocomplete="off" spellcheck="false">;  <span class="cm">-- Gereksiz "(x rows affected)" ağ mesajlarını kapatır</span>
+
+    <span class="kw">SELECT</span> u.UrunID, k.KategoriAdi, u.UrunAdi, u.BirimFiyat, u.StokMiktari
+    <span class="kw">FROM</span> dbo.Urunler u
+    <span class="kw">INNER JOIN</span> dbo.Kategoriler k <span class="kw">ON</span> <input type="text" class="blank-input w-lg" data-ans="u.KategoriID = k.KategoriID|k.KategoriID = u.KategoriID" placeholder="[4]" autocomplete="off" spellcheck="false">
+    <span class="kw">WHERE</span> (<input type="text" class="blank-input w-xl" data-ans="@KategoriID IS NULL OR u.KategoriID = @KategoriID|u.KategoriID = @KategoriID OR @KategoriID IS NULL" placeholder="[5]" autocomplete="off" spellcheck="false">)
+      <span class="kw">AND</span> (<input type="text" class="blank-input w-xl" data-ans="@MinFiyat IS NULL OR u.BirimFiyat >= @MinFiyat|u.BirimFiyat >= @MinFiyat OR @MinFiyat IS NULL" placeholder="[6]" autocomplete="off" spellcheck="false">)
+    <span class="kw">ORDER BY</span> u.BirimFiyat <span class="kw">DESC</span>;
+<span class="kw">END</span>;
+<span class="kw">GO</span>
+
+<span class="cm">-- Yalnızca @MinFiyat = 10000 vererek prosedürü çağırınız:</span>
+<span class="kw">EXEC</span> dbo.usp_UrunAra <input type="text" class="blank-input w-lg" data-ans="@MinFiyat = 10000" placeholder="[7]" autocomplete="off" spellcheck="false">;</div>
+      <div class="explain-wrap">
+      <button type="button" class="btn-explain" onclick="toggleExplain(this)">💡 Çözümü ve Mantığını Göster</button>
+      <div class="explain-box"><strong>Nasıl Yapılır?</strong><br>
+    • <code>[1]-[2] NULL</code>: Parametreye varsayılan <code>NULL</code> verilmezse çağırırken zorunlu olur.<br>
+    • <code>[3] SET NOCOUNT ON</code>: Gereksiz "(x rows affected)" mesajını kapatır.<br>
+    • <code>[4] u.KategoriID = k.KategoriID</code>: PK-FK tablo birleştirmesi.<br>
+    • <code>[5]-[6] @P IS NULL OR ...</code>: Parametre boşsa o filtreyi atlar. <em>Dikkat:</em> Asla <code>= NULL</code> yazma!<br>
+    • <code>[7] @MinFiyat = 10000</code>: İlk parametreyi atlayıp sadece ikinciyi verdiğimiz için isimli parametre zorunludur.</div>
+    </div>
+  </div>
+
+  <!-- SORU 2 -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-left">
+        <span class="q-num">SORU 2</span>
+        <span class="q-topic">TRY...CATCH, THROW ve OUTPUT ile Güvenli Kategori Ekleme</span>
+      </div>
+      <div class="q-meta">
+        <span class="lvl lvl-hard">Zor</span>
+        <span class="pts">10 Puan</span>
+      </div>
+    </div>
+    <p class="q-desc">
+      Yeni bir kategori ekleyen, aynı isimde kategori zaten varsa <code>50102</code> kodlu özel hata fırlatan, başarılıysa yeni oluşan <code>KategoriID</code> değerini <code>OUTPUT</code> parametresiyle dışarı döndüren <code>dbo.usp_KategoriEkle</code> yordamını tamamlayınız ve altındaki kısa soruyu yanıtlayınız.
+    </p>
+    <div class="sql-box"><span class="kw">CREATE OR ALTER PROCEDURE</span> dbo.usp_KategoriEkle
+    @KategoriAdi NVARCHAR(100),
+    @YeniID INT <input type="text" class="blank-input w-sm" data-ans="OUTPUT|OUT" placeholder="[1]" autocomplete="off" spellcheck="false">
+<span class="kw">AS</span>
+<span class="kw">BEGIN</span>
+    <span class="kw">SET NOCOUNT ON</span>;
+    <span class="kw">BEGIN TRY</span>
+        <span class="kw">IF</span> NULLIF(LTRIM(RTRIM(@KategoriAdi)), <span class="str">N''</span>) <span class="kw">IS NULL</span>
+            <span class="kw">THROW</span> 50101, <span class="str">N'Kategori adı boş bırakılamaz!'</span>, 1;
+
+        <span class="kw">IF</span> <input type="text" class="blank-input w-sm" data-ans="EXISTS" placeholder="[2]" autocomplete="off" spellcheck="false"> (<span class="kw">SELECT</span> 1 <span class="kw">FROM</span> dbo.Kategoriler <span class="kw">WHERE</span> <input type="text" class="blank-input w-md" data-ans="KategoriAdi = @KategoriAdi|KategoriAdi = LTRIM(RTRIM(@KategoriAdi))" placeholder="[3]" autocomplete="off" spellcheck="false">)
+            <input type="text" class="blank-input w-sm" data-ans="THROW" placeholder="[4]" autocomplete="off" spellcheck="false"> 50102, <span class="str">N'Bu kategori adı zaten mevcut!'</span>, 1;
+
+        <span class="kw">INSERT INTO</span> dbo.Kategoriler (KategoriAdi) <span class="kw">VALUES</span> (LTRIM(RTRIM(@KategoriAdi)));
+        <span class="kw">SET</span> @YeniID = <input type="text" class="blank-input w-md" data-ans="SCOPE_IDENTITY()|SCOPE_IDENTITY" placeholder="[5]" autocomplete="off" spellcheck="false">;  <span class="cm">-- Bu oturumda üretilen son IDENTITY değeri</span>
+    <span class="kw">END TRY</span>
+    <span class="kw">BEGIN CATCH</span>
+        <span class="kw">SET</span> @YeniID = -1;
+        <input type="text" class="blank-input w-sm" data-ans="THROW" placeholder="[6]" autocomplete="off" spellcheck="false">;  <span class="cm">-- Yakalanan hatayı çağıran uygulamaya yeniden fırlatır</span>
+    <span class="kw">END CATCH</span>;
+<span class="kw">END</span>;</div>
+    <div class="write-lines">
+      <div><strong>[7] Kısa Soru:</strong> Kullanıcı tanımlı prosedür isimlerinde neden <code>sp_</code> öneki yerine <code>usp_</code> tercih edilir?</div>
+      <input type="text" class="short-input" placeholder="Kısa cevabınızı buraya yazın...">
+    </div>
+  </div>
+
+  <!-- ==================== BÖLÜM 2: USER-DEFINED FUNCTIONS ==================== -->
+  <div class="section-title page-break">
+    BÖLÜM 2 — User-Defined Functions (Kullanıcı Tanımlı Fonksiyonlar - UDF)
+    <span>2 Soru · Toplam 20 Puan</span>
+      <div class="explain-wrap">
+      <button type="button" class="btn-explain" onclick="toggleExplain(this)">💡 Çözümü ve Mantığını Göster</button>
+      <div class="explain-box"><strong>Nasıl Yapılır?</strong><br>
+    • <code>[1] OUTPUT</code>: Yeni oluşan ID değerini prosedür dışına taşır.<br>
+    • <code>[2] EXISTS</code> &amp; <code>[3] KategoriAdi = @KategoriAdi</code>: Aynı isimde kayıt var mı kontrolü.<br>
+    • <code>[4] THROW</code>: 50102 özel hata kodunu fırlatır ve akışı <code>CATCH</code> bloğuna düşürür.<br>
+    • <code>[5] SCOPE_IDENTITY()</code>: Sadece bu oturum ve kapsamda üretilen son IDENTITY değerini alır.<br>
+    • <code>[6] THROW</code>: CATCH içinde parametresiz <code>THROW;</code> yakalanan hatayı aynen yukarı iletir.<br>
+    • <code>[7]</code> SQL Server <code>sp_</code> önekli prosedürleri önce <code>master</code> veritabanında arar; performans ve isim çakışması olmaması için <code>usp_</code> kullanılır.</div>
+    </div>
+  </div>
+
+  <!-- SORU 3 -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-left">
+        <span class="q-num">SORU 3</span>
+        <span class="q-topic">Scalar UDF (KDV Hesabı) &amp; Inline Table-Valued Function (ITVF)</span>
+      </div>
+      <div class="q-meta">
+        <span class="lvl lvl-easy">Kolay / Orta</span>
+        <span class="pts">10 Puan</span>
+      </div>
+    </div>
+    <p class="q-desc">
+      <strong>A)</strong> Verilen fiyata %20 KDV ekleyen <code>dbo.fn_KdvliFiyat</code> Scalar fonksiyonunu; <strong>B)</strong> Girilen <code>@KategoriID</code> değerine ait yalnızca <strong>aktif</strong> ürünleri tablo olarak döndüren <code>dbo.fn_KategoriUrunleri</code> Inline TVF fonksiyonunu tamamlayınız.
+    </p>
+    <div class="sql-box"><span class="cm">-- A) Scalar Function (%20 KDV Dahil Fiyat)</span>
+<span class="kw">CREATE OR ALTER FUNCTION</span> dbo.fn_KdvliFiyat (@Fiyat DECIMAL(10,2))
+<input type="text" class="blank-input w-md" data-ans="RETURNS" placeholder="[1]" autocomplete="off" spellcheck="false"> DECIMAL(12,2)
+<span class="kw">AS</span>
+<span class="kw">BEGIN</span>
+    <input type="text" class="blank-input w-md" data-ans="RETURN @Fiyat * 1.20|RETURN (@Fiyat * 1.20)|RETURN @Fiyat * 1.2" placeholder="[2]" autocomplete="off" spellcheck="false">;
+<span class="kw">END</span>;
+<span class="kw">GO</span>
+<span class="kw">SELECT</span> UrunAdi, BirimFiyat, <input type="text" class="blank-input w-lg" data-ans="dbo.fn_KdvliFiyat(BirimFiyat)" placeholder="[3]" autocomplete="off" spellcheck="false"> <span class="kw">AS</span> KdvliTutar <span class="kw">FROM</span> dbo.Urunler;
+<span class="kw">GO</span>
+
+<span class="cm">-- B) Inline Table-Valued Function (ITVF - Parametreli View Gibi)</span>
+<span class="kw">CREATE OR ALTER FUNCTION</span> dbo.fn_KategoriUrunleri (@KategoriID INT)
+<span class="kw">RETURNS</span> <input type="text" class="blank-input w-sm" data-ans="TABLE" placeholder="[4]" autocomplete="off" spellcheck="false">
+<span class="kw">AS</span>
+<input type="text" class="blank-input w-sm" data-ans="RETURN" placeholder="[5]" autocomplete="off" spellcheck="false"> (
+    <span class="kw">SELECT</span> UrunID, UrunAdi, BirimFiyat, StokMiktari
+    <span class="kw">FROM</span> dbo.Urunler
+    <span class="kw">WHERE</span> <input type="text" class="blank-input w-xl" data-ans="KategoriID = @KategoriID AND AktifMi = 1|AktifMi = 1 AND KategoriID = @KategoriID" placeholder="[6]" autocomplete="off" spellcheck="false">
+);
+<span class="kw">GO</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <input type="text" class="blank-input w-lg" data-ans="dbo.fn_KategoriUrunleri(1)" placeholder="[7]" autocomplete="off" spellcheck="false">;  <span class="cm">-- 1 numaralı kategori için çağırınız</span></div>
+      <div class="explain-wrap">
+      <button type="button" class="btn-explain" onclick="toggleExplain(this)">💡 Çözümü ve Mantığını Göster</button>
+      <div class="explain-box"><strong>Nasıl Yapılır?</strong><br>
+    • <strong>A (Scalar):</strong> <code>[1] RETURNS</code>, <code>[2] RETURN @Fiyat * 1.20</code>, <code>[3] dbo.fn_KdvliFiyat(BirimFiyat)</code> (Scalar UDF çağrısında <code>dbo.</code> zorunludur).<br>
+    • <strong>B (Inline TVF):</strong> <code>[4] TABLE</code>, <code>[5] RETURN</code> (<em>Dikkat:</em> ITVF içinde <code>BEGIN...END</code> yazılmaz!), <code>[6] KategoriID = @KategoriID AND AktifMi = 1</code>, <code>[7] dbo.fn_KategoriUrunleri(1)</code> (<code>FROM</code> içinde tablo gibi çağrılır).</div>
+    </div>
+  </div>
+
+  <!-- SORU 4 -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-left">
+        <span class="q-num">SORU 4</span>
+        <span class="q-topic">Multi-Statement TVF ile Müşteri Segment Raporu</span>
+      </div>
+      <div class="q-meta">
+        <span class="lvl lvl-hard">Zor</span>
+        <span class="pts">10 Puan</span>
+      </div>
+    </div>
+    <p class="q-desc">
+      Her müşterinin <strong>iptal olmayan</strong> siparişlerinden toplam harcamasını hesaplayıp 50.000 ₺ ve üzerini <code>'VIP'</code>, 15.000 ₺ ve üzerini <code>'Altın'</code>, kalanları (hiç siparişi olmayanlar dahil) <code>'Standart'</code> olarak sınıflandıran Multi-Statement TVF'yi tamamlayınız.
+    </p>
+    <div class="sql-box"><span class="kw">CREATE OR ALTER FUNCTION</span> dbo.fn_MusteriSegmentRaporu ()
+<span class="kw">RETURNS</span> <input type="text" class="blank-input w-md" data-ans="@Rapor TABLE" placeholder="[1]" autocomplete="off" spellcheck="false"> (
+    MusteriID INT, AdSoyad NVARCHAR(101), ToplamHarcama DECIMAL(14,2), Segment NVARCHAR(20)
+)
+<span class="kw">AS</span>
+<span class="kw">BEGIN</span>
+    <span class="kw">INSERT INTO</span> @Rapor (MusteriID, AdSoyad, ToplamHarcama, Segment)
+    <span class="kw">SELECT</span>
+        m.MusteriID,
+        m.Ad + <span class="str">N' '</span> + m.Soyad,
+        <input type="text" class="blank-input w-lg" data-ans="ISNULL(SUM(sd.Adet * sd.BirimFiyat), 0)|COALESCE(SUM(sd.Adet * sd.BirimFiyat), 0)" placeholder="[2]" autocomplete="off" spellcheck="false"> <span class="kw">AS</span> ToplamHarcama,
+        <span class="kw">CASE</span>
+            <span class="kw">WHEN</span> ISNULL(SUM(sd.Adet * sd.BirimFiyat), 0) &gt;= 50000 <span class="kw">THEN</span> <span class="str">N'VIP'</span>
+            <span class="kw">WHEN</span> <input type="text" class="blank-input w-xl" data-ans="ISNULL(SUM(sd.Adet * sd.BirimFiyat), 0) >= 15000|ToplamHarcama >= 15000" placeholder="[3]" autocomplete="off" spellcheck="false"> <span class="kw">THEN</span> <span class="str">N'Altın'</span>
+            <span class="kw">ELSE</span> <span class="str">N'Standart'</span>
+        <span class="kw">END</span>
+    <span class="kw">FROM</span> dbo.Musteriler m
+    <span class="kw">LEFT JOIN</span> dbo.Siparisler s <span class="kw">ON</span> m.MusteriID = s.MusteriID <span class="kw">AND</span> <input type="text" class="blank-input w-md" data-ans="s.Durum <> N'İptal'|s.Durum != N'İptal'|s.Durum <> 'İptal'" placeholder="[4]" autocomplete="off" spellcheck="false">
+    <span class="kw">LEFT JOIN</span> dbo.SiparisDetay sd <span class="kw">ON</span> s.SiparisID = sd.SiparisID
+    <input type="text" class="blank-input w-lg" data-ans="GROUP BY m.MusteriID, m.Ad, m.Soyad" placeholder="[5]" autocomplete="off" spellcheck="false">;
+
+    <input type="text" class="blank-input w-sm" data-ans="RETURN" placeholder="[6]" autocomplete="off" spellcheck="false">;
+<span class="kw">END</span>;</div>
+    <div class="write-lines">
+      <div><strong>[7] Kısa Soru:</strong> Bir UDF içinde neden <code>INSERT/UPDATE/DELETE</code> (tablo verisi değiştirme) ve <code>TRY...CATCH</code> kullanılamaz? Büyük tablolarda ITVF mi yoksa Multi-Statement TVF mi daha hızlıdır?</div>
+      <input type="text" class="short-input" placeholder="Kısa cevabınızı buraya yazın...">
+      <div class="line-row"></div>
+    </div>
+  </div>
+
+  <!-- ==================== BÖLÜM 3: INDEX MİMARİSİ ==================== -->
+  <div class="section-title page-break">
+    BÖLÜM 3 — Index Mimarisi (Clustered, Covering, Composite, Filtered &amp; SARGable)
+    <span>2 Soru · Toplam 20 Puan</span>
+      <div class="explain-wrap">
+      <button type="button" class="btn-explain" onclick="toggleExplain(this)">💡 Çözümü ve Mantığını Göster</button>
+      <div class="explain-box"><strong>Nasıl Yapılır?</strong><br>
+    • <code>[1] @Rapor TABLE</code>: Multi-Statement TVF döndürülecek tablo değişkenini tanımlar.<br>
+    • <code>[2] ISNULL(SUM(sd.Adet * sd.BirimFiyat), 0)</code>: Siparişi olmayan müşterilerde NULL yerine 0 gösterir.<br>
+    • <code>[3] ISNULL(SUM(sd.Adet * sd.BirimFiyat), 0) >= 15000</code>: 50.000 üstü ilk WHEN ile elendiği için 15.000-49.999 arası Altın olur.<br>
+    • <code>[4] s.Durum &lt;&gt; N'İptal'</code>: <code>LEFT JOIN ... ON</code> içine yazılır ki siparişi olmayanlar rapordan düşmesin.<br>
+    • <code>[5] GROUP BY m.MusteriID, m.Ad, m.Soyad</code> &amp; <code>[6] RETURN</code>.<br>
+    • <code>[7]</code> UDF yan etki (kalıcı değişiklik) yapamaz; büyük tablolarda Optimizer sorguyu birleştirebildiği için <strong>Inline TVF</strong> daha hızlıdır.</div>
+    </div>
+  </div>
+
+  <!-- SORU 5 -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-left">
+        <span class="q-num">SORU 5</span>
+        <span class="q-topic">Covering Index (INCLUDE) &amp; Bileşik İndeks Kuralları</span>
+      </div>
+      <div class="q-meta">
+        <span class="lvl lvl-mid">Orta</span>
+        <span class="pts">10 Puan</span>
+      </div>
+    </div>
+    <p class="q-desc">
+      <strong>A)</strong> Aşağıdaki sorgunun 10.000 satırlı <code>dbo.Siparisler</code> tablosunda oluşturduğu <strong>Key Lookup</strong> maliyetini sıfırlayacak Covering Index'i tamamlayınız. <strong>B)</strong> Altındaki 2 kısa teknik soruyu yanıtlayınız.
+    </p>
+    <div class="sql-box"><span class="cm">-- İlgili Sorgu:</span>
+<span class="kw">SELECT</span> SiparisID, MusteriID, KargoUcreti
+<span class="kw">FROM</span> dbo.Siparisler
+<span class="kw">WHERE</span> SiparisTarihi &gt;= DATEADD(DAY, -7, GETDATE());
+
+<span class="cm">-- Key Lookup'ı sıfırlayan Covering Index:</span>
+<span class="kw">CREATE</span> <input type="text" class="blank-input w-md" data-ans="NONCLUSTERED" placeholder="[1]" autocomplete="off" spellcheck="false"> <span class="kw">INDEX</span> IX_Siparisler_Tarih_Covering
+<span class="kw">ON</span> dbo.Siparisler (<input type="text" class="blank-input w-md" data-ans="SiparisTarihi ASC|SiparisTarihi" placeholder="[2]" autocomplete="off" spellcheck="false">)
+<input type="text" class="blank-input w-sm" data-ans="INCLUDE" placeholder="[3]" autocomplete="off" spellcheck="false"> (<input type="text" class="blank-input w-lg" data-ans="MusteriID, KargoUcreti|KargoUcreti, MusteriID" placeholder="[4]" autocomplete="off" spellcheck="false">);</div>
+    <div class="write-lines">
+      <div><strong>[5] Kısa Soru 1:</strong> Bir tabloda en fazla kaç adet <code>Clustered Index</code> olabilir ve hiç Clustered Index olmayan tabloya ne ad verilir?</div>
+      <input type="text" class="short-input" placeholder="Kısa cevabınızı buraya yazın...">
+      <div style="margin-top:4px;"><strong>[6] Kısa Soru 2:</strong> <code>CREATE INDEX IX_Test ON dbo.Urunler (KategoriID, BirimFiyat);</code> tanımlıyken <code>WHERE BirimFiyat &gt; 5000</code> sorgusu neden <strong>Index Seek</strong> yapamaz? Kuralın adını yazınız.</div>
+      <input type="text" class="short-input" placeholder="Kısa cevabınızı buraya yazın...">
+    </div>
+      <div class="explain-wrap">
+      <button type="button" class="btn-explain" onclick="toggleExplain(this)">💡 Çözümü ve Mantığını Göster</button>
+      <div class="explain-box"><strong>Nasıl Yapılır?</strong><br>
+    • <code>[1] NONCLUSTERED</code>, <code>[2] SiparisTarihi ASC</code>, <code>[3] INCLUDE</code>, <code>[4] MusteriID, KargoUcreti</code>: Key Lookup maliyetini sıfırlayan Covering Index.<br>
+    • <code>[5]</code> En fazla <strong>1 adet Clustered Index</strong> olabilir (fiziksel sıralamayı belirler). Olmayan tabloya <strong>Heap</strong> denir.<br>
+    • <code>[6]</code> <strong>En Sol Kolon Kuralı (Left-Most Prefix):</strong> İlk kolon (<code>KategoriID</code>) filtrede yoksa <code>Index Seek</code> yapılamaz, <code>Index Scan</code> yapılır.</div>
+    </div>
+  </div>
+
+  <!-- SORU 6 -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-left">
+        <span class="q-num">SORU 6</span>
+        <span class="q-topic">SARGable Sorgu Dönüşümü ve Filtered Index</span>
+      </div>
+      <div class="q-meta">
+        <span class="lvl lvl-hard">Zor</span>
+        <span class="pts">10 Puan</span>
+      </div>
+    </div>
+    <p class="q-desc">
+      Aşağıdaki hatalı sorguda <code>YEAR(SiparisTarihi) = 2026</code> kullanımı indeksi öldürmektedir (Index Scan). Sorguyu <strong>SARGable</strong> (Index Seek yapabilen) tarih aralığı biçiminde yeniden tamamlayınız ve yalnızca <code>Durum = N'İptal'</code> kayıtlarını indeksleyerek disk tasarrufu sağlayan <strong>Filtered Index</strong>'i yazınız.
+    </p>
+    <div class="sql-box"><span class="cm">-- ❌ YANLIŞ (SARGable Değil):</span>
+<span class="cm">-- SELECT SiparisID, MusteriID, SiparisTarihi FROM dbo.Siparisler</span>
+<span class="cm">-- WHERE YEAR(SiparisTarihi) = 2026 AND Durum = N'İptal';</span>
+
+<span class="cm">-- ✔ 1) DOĞRU (SARGable Tarih Aralığı Sorgusu):</span>
+<span class="kw">SELECT</span> SiparisID, MusteriID, SiparisTarihi
+<span class="kw">FROM</span> dbo.Siparisler
+<span class="kw">WHERE</span> <input type="text" class="blank-input w-xl" data-ans="SiparisTarihi >= '2026-01-01' AND SiparisTarihi < '2027-01-01'|SiparisTarihi >= '20260101' AND SiparisTarihi < '20270101'" placeholder="[1]" autocomplete="off" spellcheck="false">
+  <span class="kw">AND</span> <input type="text" class="blank-input w-md" data-ans="Durum = N'İptal'|Durum = 'İptal'" placeholder="[2]" autocomplete="off" spellcheck="false">;
+
+<span class="cm">-- ✔ 2) Yalnızca İptal siparişleri kapsayan FILTERED + COVERING INDEX:</span>
+<span class="kw">CREATE NONCLUSTERED INDEX</span> IX_Siparisler_Iptal_Filtered
+<span class="kw">ON</span> dbo.Siparisler (<input type="text" class="blank-input w-md" data-ans="SiparisTarihi|SiparisTarihi ASC" placeholder="[3]" autocomplete="off" spellcheck="false">)
+<span class="kw">INCLUDE</span> (<input type="text" class="blank-input w-sm" data-ans="MusteriID" placeholder="[4]" autocomplete="off" spellcheck="false">)
+<span class="kw">WHERE</span> <input type="text" class="blank-input w-md" data-ans="Durum = N'İptal'|Durum = 'İptal'" placeholder="[5]" autocomplete="off" spellcheck="false">;</div>
+    <div class="write-lines">
+      <div><strong>[6] Kısa Soru:</strong> SSMS'te indeks performansını ölçerken <code>SET STATISTICS IO ON;</code> çıktısındaki <code>logical reads</code> neyi ifade eder?</div>
+      <input type="text" class="short-input" placeholder="Kısa cevabınızı buraya yazın...">
+    </div>
+  </div>
+
+  <!-- ==================== BÖLÜM 4: DML TETİKLEYİCİLERİ (TRIGGERS) ==================== -->
+  <div class="section-title page-break">
+    BÖLÜM 4 — DML Tetikleyicileri (Triggers: AFTER &amp; INSTEAD OF)
+    <span>2 Soru · Toplam 20 Puan</span>
+      <div class="explain-wrap">
+      <button type="button" class="btn-explain" onclick="toggleExplain(this)">💡 Çözümü ve Mantığını Göster</button>
+      <div class="explain-box"><strong>Nasıl Yapılır?</strong><br>
+    • <code>[1] SiparisTarihi &gt;= '2026-01-01' AND SiparisTarihi &lt; '2027-01-01'</code>: <code>YEAR()</code> fonksiyonu indeksi öldürdüğü için SARGable tarih aralığı yazılır.<br>
+    • <code>[2] Durum = N'İptal'</code>.<br>
+    • <code>[3] SiparisTarihi</code>, <code>[4] MusteriID</code>, <code>[5] Durum = N'İptal'</code> (Filtered Index sadece %10 olan İptal kayıtlarını indeksler).<br>
+    • <code>[6]</code> <code>logical reads</code>, RAM (Buffer Pool) üzerinden okunan toplam <strong>8 KB sayfa (Page)</strong> sayısıdır.</div>
+    </div>
+  </div>
+
+  <!-- SORU 7 -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-left">
+        <span class="q-num">SORU 7</span>
+        <span class="q-topic">AFTER UPDATE Fiyat Loglama &amp; INSTEAD OF DELETE (Soft-Delete)</span>
+      </div>
+      <div class="q-meta">
+        <span class="lvl lvl-mid">Orta</span>
+        <span class="pts">10 Puan</span>
+      </div>
+    </div>
+    <p class="q-desc">
+      <strong>A)</strong> <code>dbo.Urunler</code> tablosunda yalnızca <code>BirimFiyat</code> gerçekten değiştiğinde eski/yeni fiyatı ve kullanıcıyı <code>dbo.UrunFiyatLog</code> tablosuna kaydeden tetikleyiciyi; <strong>B)</strong> Ürün silindiğinde kaydı fiziksel olarak silmeyip <code>AktifMi = 0</code> yapan Soft-Delete tetikleyicisini tamamlayınız.
+    </p>
+    <div class="sql-box"><span class="cm">-- A) Fiyat Değişim Denetim (Audit Log) Tetikleyicisi</span>
+<span class="kw">CREATE OR ALTER TRIGGER</span> dbo.trg_UrunFiyatDenetim
+<span class="kw">ON</span> dbo.Urunler
+<input type="text" class="blank-input w-md" data-ans="AFTER UPDATE|FOR UPDATE" placeholder="[1]" autocomplete="off" spellcheck="false">
+<span class="kw">AS</span>
+<span class="kw">BEGIN</span>
+    <span class="kw">SET NOCOUNT ON</span>;
+    <span class="kw">IF</span> <input type="text" class="blank-input w-md" data-ans="UPDATE(BirimFiyat)" placeholder="[2]" autocomplete="off" spellcheck="false">
+    <span class="kw">BEGIN</span>
+        <span class="kw">INSERT INTO</span> dbo.UrunFiyatLog (UrunID, EskiFiyat, YeniFiyat, DegistirenKullanici)
+        <span class="kw">SELECT</span> i.UrunID, <input type="text" class="blank-input w-md" data-ans="d.BirimFiyat" placeholder="[3]" autocomplete="off" spellcheck="false">, <input type="text" class="blank-input w-md" data-ans="i.BirimFiyat" placeholder="[4]" autocomplete="off" spellcheck="false">, SUSER_SNAME()
+        <span class="kw">FROM</span> INSERTED i
+        <span class="kw">INNER JOIN</span> <input type="text" class="blank-input w-sm" data-ans="DELETED" placeholder="[5]" autocomplete="off" spellcheck="false"> d <span class="kw">ON</span> i.UrunID = d.UrunID
+        <span class="kw">WHERE</span> <input type="text" class="blank-input w-lg" data-ans="i.BirimFiyat <> d.BirimFiyat|d.BirimFiyat <> i.BirimFiyat|i.BirimFiyat != d.BirimFiyat" placeholder="[6]" autocomplete="off" spellcheck="false">;
+    <span class="kw">END</span>;
+<span class="kw">END</span>;
+<span class="kw">GO</span>
+
+<span class="cm">-- B) Fiziksel Silmeyi Önleyen Soft-Delete Tetikleyicisi</span>
+<span class="kw">CREATE OR ALTER TRIGGER</span> dbo.trg_UrunSoftDelete
+<span class="kw">ON</span> dbo.Urunler
+<input type="text" class="blank-input w-md" data-ans="INSTEAD OF DELETE" placeholder="[7]" autocomplete="off" spellcheck="false">
+<span class="kw">AS</span>
+<span class="kw">BEGIN</span>
+    <span class="kw">SET NOCOUNT ON</span>;
+    <span class="kw">UPDATE</span> u <span class="kw">SET</span> u.AktifMi = 0
+    <span class="kw">FROM</span> dbo.Urunler u <span class="kw">INNER JOIN</span> <input type="text" class="blank-input w-sm" data-ans="DELETED" placeholder="[8]" autocomplete="off" spellcheck="false"> d <span class="kw">ON</span> u.UrunID = d.UrunID;
+<span class="kw">END</span>;</div>
+      <div class="explain-wrap">
+      <button type="button" class="btn-explain" onclick="toggleExplain(this)">💡 Çözümü ve Mantığını Göster</button>
+      <div class="explain-box"><strong>Nasıl Yapılır?</strong><br>
+    • <strong>A:</strong> <code>[1] AFTER UPDATE</code>, <code>[2] UPDATE(BirimFiyat)</code>, <code>[3] d.BirimFiyat</code> (eski), <code>[4] i.BirimFiyat</code> (yeni), <code>[5] DELETED</code>, <code>[6] i.BirimFiyat &lt;&gt; d.BirimFiyat</code>.<br>
+    • <strong>B:</strong> <code>[7] INSTEAD OF DELETE</code> (asıl DELETE komutunu baypas eder), <code>[8] DELETED</code>.</div>
+    </div>
+  </div>
+
+  <!-- SORU 8 -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-left">
+        <span class="q-num">SORU 8</span>
+        <span class="q-topic">Set-Based (Toplu Satış Uyumlu) Stok Kontrol ve Düşme Trigger'ı</span>
+      </div>
+      <div class="q-meta">
+        <span class="lvl lvl-hard">Zor</span>
+        <span class="pts">10 Puan</span>
+      </div>
+    </div>
+    <p class="q-desc">
+      <code>dbo.SiparisDetay</code> tablosuna tek komutta birden fazla satır eklendiğinde bile (aynı üründen birkaç kalem dahil) her ürünün stok yeterliliğini kontrol edip yetersiz stok varsa tüm işlemi geri alan, yeterliyse stokları toplam satılan adet kadar düşen <code>AFTER INSERT</code> tetikleyicisini tamamlayınız.
+    </p>
+    <div class="sql-box"><span class="kw">CREATE OR ALTER TRIGGER</span> dbo.trg_SiparisDetay_StokDus
+<span class="kw">ON</span> dbo.SiparisDetay <span class="kw">AFTER INSERT</span>
+<span class="kw">AS</span>
+<span class="kw">BEGIN</span>
+    <span class="kw">SET NOCOUNT ON</span>;
+
+    ;WITH Satilan <span class="kw">AS</span> (
+        <span class="kw">SELECT</span> UrunID, <input type="text" class="blank-input w-md" data-ans="SUM(Adet)" placeholder="[1]" autocomplete="off" spellcheck="false"> <span class="kw">AS</span> ToplamAdet
+        <span class="kw">FROM</span> <input type="text" class="blank-input w-sm" data-ans="INSERTED" placeholder="[2]" autocomplete="off" spellcheck="false">
+        <span class="kw">GROUP BY</span> UrunID
+    )
+    <span class="kw">SELECT</span> 1 <span class="kw">FROM</span> dbo.Urunler u
+    <span class="kw">INNER JOIN</span> Satilan s <span class="kw">ON</span> u.UrunID = s.UrunID
+    <span class="kw">WHERE</span> <input type="text" class="blank-input w-lg" data-ans="u.StokMiktari < s.ToplamAdet|s.ToplamAdet > u.StokMiktari" placeholder="[3]" autocomplete="off" spellcheck="false">;  <span class="cm">-- Stok yetersiz mi kontrolü</span>
+
+    <span class="kw">IF</span> <input type="text" class="blank-input w-md" data-ans="@@ROWCOUNT > 0" placeholder="[4]" autocomplete="off" spellcheck="false">  <span class="cm">-- Üstteki sorgudan en az 1 yetersiz ürün döndüyse</span>
+    <span class="kw">BEGIN</span>
+        <span class="kw">RAISERROR</span>(<span class="str">N'Yetersiz stok! Tüm sipariş işlemi geri alındı.'</span>, 16, 1);
+        <input type="text" class="blank-input w-md" data-ans="ROLLBACK TRANSACTION|ROLLBACK|ROLLBACK TRAN" placeholder="[5]" autocomplete="off" spellcheck="false">;
+        <span class="kw">RETURN</span>;
+    <span class="kw">END</span>;
+
+    ;WITH Satilan <span class="kw">AS</span> (
+        <span class="kw">SELECT</span> UrunID, SUM(Adet) <span class="kw">AS</span> ToplamAdet <span class="kw">FROM</span> INSERTED <span class="kw">GROUP BY</span> UrunID
+    )
+    <span class="kw">UPDATE</span> u
+    <span class="kw">SET</span> <input type="text" class="blank-input w-xl" data-ans="u.StokMiktari = u.StokMiktari - s.ToplamAdet|StokMiktari = u.StokMiktari - s.ToplamAdet|u.StokMiktari -= s.ToplamAdet" placeholder="[6]" autocomplete="off" spellcheck="false">
+    <span class="kw">FROM</span> dbo.Urunler u <span class="kw">INNER JOIN</span> Satilan s <span class="kw">ON</span> u.UrunID = s.UrunID;
+<span class="kw">END</span>;</div>
+  </div>
+
+  <!-- ==================== BÖLÜM 5: TRANSACTION & İZOLASYON ==================== -->
+  <div class="section-title page-break">
+    BÖLÜM 5 — Transaction Mimarisi, ACID, İzolasyon Seviyeleri ve Deadlock
+    <span>2 Soru · Toplam 20 Puan</span>
+      <div class="explain-wrap">
+      <button type="button" class="btn-explain" onclick="toggleExplain(this)">💡 Çözümü ve Mantığını Göster</button>
+      <div class="explain-box"><strong>Nasıl Yapılır?</strong><br>
+    • <code>[1] SUM(Adet)</code> &amp; <code>[2] INSERTED</code>: Aynı üründen birden fazla satır gelirse toplam adedi bulur (Set-Based).<br>
+    • <code>[3] u.StokMiktari &lt; s.ToplamAdet</code>: Yetersiz stok kontrolü.<br>
+    • <code>[4] @@ROWCOUNT &gt; 0</code> &amp; <code>[5] ROLLBACK TRANSACTION</code>: Yetersiz ürün varsa tüm siparişi geri alır.<br>
+    • <code>[6] u.StokMiktari = u.StokMiktari - s.ToplamAdet</code>: Stokları topluca düşer.</div>
+    </div>
+  </div>
+
+  <!-- SORU 9 -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-left">
+        <span class="q-num">SORU 9</span>
+        <span class="q-topic">UPDLOCK ve XACT_STATE() ile Güvenli Bakiye Transferi</span>
+      </div>
+      <div class="q-meta">
+        <span class="lvl lvl-hard">Zor</span>
+        <span class="pts">12 Puan</span>
+      </div>
+    </div>
+    <p class="q-desc">
+      <code>dbo.Musteriler</code> tablosunda iki müşteri arasında eşzamanlılık (Race Condition) hatasına izin vermeden güvenli para transferi yapan <code>dbo.usp_GuvenliTransfer</code> prosedüründeki boşlukları doldurunuz.
+    </p>
+    <div class="sql-box"><span class="kw">CREATE OR ALTER PROCEDURE</span> dbo.usp_GuvenliTransfer
+    @GonderenID INT, @AliciID INT, @Tutar DECIMAL(12,2)
+<span class="kw">AS</span>
+<span class="kw">BEGIN</span>
+    <span class="kw">SET NOCOUNT ON</span>;
+    <input type="text" class="blank-input w-md" data-ans="SET XACT_ABORT ON" placeholder="[1]" autocomplete="off" spellcheck="false">;  <span class="cm">-- Çalışma zamanı hatasında transaction'ı otomatik iptal moduna alır</span>
+
+    <span class="kw">IF</span> @Tutar &lt;= 0 <span class="kw">OR</span> @GonderenID = @AliciID
+    <span class="kw">BEGIN</span>
+        <span class="kw">RAISERROR</span>(<span class="str">N'Geçersiz transfer parametresi!'</span>, 16, 1); <span class="kw">RETURN</span>;
+    <span class="kw">END</span>;
+
+    <span class="kw">BEGIN TRY</span>
+        <input type="text" class="blank-input w-md" data-ans="BEGIN TRANSACTION|BEGIN TRAN" placeholder="[2]" autocomplete="off" spellcheck="false">;
+        <span class="kw">DECLARE</span> @Bakiye DECIMAL(12,2);
+
+        <span class="cm">-- Race condition önlemek için satır düzeyinde güncelleme kilidi:</span>
+        <span class="kw">SELECT</span> @Bakiye = Bakiye
+        <span class="kw">FROM</span> dbo.Musteriler <span class="kw">WITH</span> (<input type="text" class="blank-input w-md" data-ans="UPDLOCK, ROWLOCK|ROWLOCK, UPDLOCK" placeholder="[3]" autocomplete="off" spellcheck="false">)
+        <span class="kw">WHERE</span> MusteriID = @GonderenID;
+
+        <span class="kw">IF</span> @Bakiye <span class="kw">IS NULL THROW</span> 51001, <span class="str">N'Gönderen bulunamadı!'</span>, 1;
+        <span class="kw">IF</span> <input type="text" class="blank-input w-md" data-ans="@Bakiye < @Tutar|@Tutar > @Bakiye" placeholder="[4]" autocomplete="off" spellcheck="false"> <span class="kw">THROW</span> 51002, <span class="str">N'Yetersiz bakiye!'</span>, 1;
+
+        <span class="kw">UPDATE</span> dbo.Musteriler <span class="kw">SET</span> Bakiye = Bakiye - @Tutar <span class="kw">WHERE</span> MusteriID = @GonderenID;
+        <span class="kw">UPDATE</span> dbo.Musteriler <span class="kw">SET</span> Bakiye = Bakiye + @Tutar <span class="kw">WHERE</span> MusteriID = @AliciID;
+        <span class="kw">IF</span> <input type="text" class="blank-input w-sm" data-ans="@@ROWCOUNT" placeholder="[5]" autocomplete="off" spellcheck="false"> = 0 <span class="kw">THROW</span> 51003, <span class="str">N'Alıcı bulunamadı!'</span>, 1;
+
+        <input type="text" class="blank-input w-md" data-ans="COMMIT TRANSACTION|COMMIT|COMMIT TRAN" placeholder="[6]" autocomplete="off" spellcheck="false">;
+    <span class="kw">END TRY</span>
+    <span class="kw">BEGIN CATCH</span>
+        <span class="kw">IF</span> <input type="text" class="blank-input w-md" data-ans="XACT_STATE() <> 0|XACT_STATE() != 0" placeholder="[7]" autocomplete="off" spellcheck="false"> <span class="kw">ROLLBACK TRANSACTION</span>;
+        <span class="kw">THROW</span>;
+    <span class="kw">END CATCH</span>;
+<span class="kw">END</span>;</div>
+      <div class="explain-wrap">
+      <button type="button" class="btn-explain" onclick="toggleExplain(this)">💡 Çözümü ve Mantığını Göster</button>
+      <div class="explain-box"><strong>Nasıl Yapılır?</strong><br>
+    • <code>[1] SET XACT_ABORT ON</code>: Hata anında transactionı otomatik iptal moduna alır.<br>
+    • <code>[2] BEGIN TRANSACTION</code>, <code>[3] UPDLOCK, ROWLOCK</code> (Race Condition önler).<br>
+    • <code>[4] @Bakiye &lt; @Tutar</code>, <code>[5] @@ROWCOUNT</code>, <code>[6] COMMIT TRANSACTION</code>.<br>
+    • <code>[7] XACT_STATE() &lt;&gt; 0</code>: Açık veya bozulmuş transaction varsa geri alır.</div>
+    </div>
+  </div>
+
+  <!-- SORU 10 -->
+  <div class="q-card">
+    <div class="q-head">
+      <div class="q-left">
+        <span class="q-num">SORU 10</span>
+        <span class="q-topic">ACID, Dirty Read, Nested Transaction ve Deadlock Analizi</span>
+      </div>
+      <div class="q-meta">
+        <span class="lvl lvl-mid">Kolay / Orta</span>
+        <span class="pts">8 Puan</span>
+      </div>
+    </div>
+    <p class="q-desc">Aşağıdaki 4 klasik final sorusunu net ve teknik ifadelerle kısaca cevaplayınız (Her şık 2 puandır).</p>
+    <div class="write-lines">
+      <div><strong>A)</strong> <code>CATCH</code> bloğunda doğrudan <code>ROLLBACK TRANSACTION;</code> yazmak yerine neden <code>IF XACT_STATE() &lt;&gt; 0</code> kontrolü yapılır?</div>
+      <input type="text" class="short-input" placeholder="Kısa cevabınızı buraya yazın...">
+      <div style="margin-top:5px;"><strong>B)</strong> <strong>Dirty Read (Kirli Okuma)</strong> nedir? Hangi izolasyon seviyesi ve tablo ipucu (hint) bu anomaliye yol açar?</div>
+      <input type="text" class="short-input" placeholder="Kısa cevabınızı buraya yazın...">
+      <div style="margin-top:5px;"><strong>C)</strong> İç içe (Nested) 2 transaction başlatılıp içerideki <code>COMMIT</code>, en dıştaki <code>ROLLBACK</code> yapılırsa <code>@@TRANCOUNT</code> kaç olur ve veri kalıcı olur mu?</div>
+      <input type="text" class="short-input" placeholder="Kısa cevabınızı buraya yazın...">
+      <div style="margin-top:5px;"><strong>D)</strong> İki kullanıcı aynı anda birbirine (1→2 ve 2→1) bakiye transferi yaparken <strong>Deadlock (Hata 1205)</strong> oluşmaması için satırlar hangi sırayla kilitlenmelidir?</div>
+      <input type="text" class="short-input" placeholder="Kısa cevabınızı buraya yazın...">
+    </div>
+  </div>
+
+  <!-- ==================== CEVAP ANAHTARI VE PUANLAMA REHBERİ ==================== -->
+  <div class="page-break"></div>
+
+  <div class="ans-header">
+    <h2>✅ DETAYLI CEVAP ANAHTARI &amp; HOCANIN PUANLAMA KRİTERLERİ</h2>
+    <p>Her boşluğun tam T-SQL karşılığı, neden öyle yazıldığı ve sınavda en çok puan kırdıracak tuzaklar aşağıda özetlenmiştir.</p>
+  </div>
+
+  <!-- CEVAP 1 -->
+  <div class="ans-card">
+    <h3><span>SORU 1 — Opsiyonel Parametreli Ürün Arama (usp_UrunAra)</span><span>10 Puan</span></h3>
+    <div class="ans-grid">
+      <div class="ans-item"><span class="ans-tag">[1]</span> <span class="ans-code">NULL</span> &nbsp;<span class="ans-tag">[2]</span> <span class="ans-code">NULL</span> <span class="why">→ Parametrelere varsayılan değer olarak NULL verilmezse çağrılırken zorunlu olurlar.</span></div>
+      <div class="ans-item"><span class="ans-tag">[3]</span> <span class="ans-code">SET NOCOUNT ON</span> <span class="why">→ Gereksiz "(x rows affected)" ağ paketlerini kapatarak ADO.NET/uygulama performansını korur.</span></div>
+      <div class="ans-item"><span class="ans-tag">[4]</span> <span class="ans-code">u.KategoriID = k.KategoriID</span> <span class="why">→ Ürünler ile Kategoriler arasındaki PK-FK eşleşmesi.</span></div>
+      <div class="ans-item"><span class="ans-tag">[5]</span> <span class="ans-code">@KategoriID IS NULL OR u.KategoriID = @KategoriID</span> <span class="why">→ Parametre NULL ise tüm kategoriler gelir.</span></div>
+      <div class="ans-item"><span class="ans-tag">[6]</span> <span class="ans-code">@MinFiyat IS NULL OR u.BirimFiyat &gt;= @MinFiyat</span> <span class="why">→ Parametre doluysa alt fiyat sınırını uygular.</span></div>
+      <div class="ans-item"><span class="ans-tag">[7]</span> <span class="ans-code">@MinFiyat = 10000</span> <span class="why">→ İlk parametreyi atlayıp sadece ikinciyi gönderdiğimiz için isimli parametre yazımı zorunludur!</span></div>
+    </div>
+    <div class="trap-note"><strong>⚠️ Puan Kırma Tuzağı:</strong> <code>@KategoriID = NULL</code> yazarsan sorgu çalışmaz (SQL'de NULL eşittir ile kontrol edilmez, daima <code>IS NULL</code> yazılır).</div>
+  </div>
+
+  <!-- CEVAP 2 -->
+  <div class="ans-card">
+    <h3><span>SORU 2 — Güvenli Kategori Ekleme (usp_KategoriEkle)</span><span>10 Puan</span></h3>
+    <div class="ans-grid">
+      <div class="ans-item"><span class="ans-tag">[1]</span> <span class="ans-code">OUTPUT</span> &nbsp;<span class="ans-tag">[2]</span> <span class="ans-code">EXISTS</span> &nbsp;<span class="ans-tag">[3]</span> <span class="ans-code">KategoriAdi = @KategoriAdi</span> (veya <code>LTRIM(RTRIM(@KategoriAdi))</code>)</div>
+      <div class="ans-item"><span class="ans-tag">[4]</span> <span class="ans-code">THROW</span> &nbsp;<span class="ans-tag">[5]</span> <span class="ans-code">SCOPE_IDENTITY()</span> <span class="why">→ Sadece mevcut oturum ve mevcut kapsamda (scope) üretilen son ID'yi güvenle alır.</span></div>
+      <div class="ans-item"><span class="ans-tag">[6]</span> <span class="ans-code">THROW</span> <span class="why">→ CATCH içinde parametresiz <code>THROW;</code> yakalanan orijinal hatayı istemciye iletir.</span></div>
+      <div class="ans-item"><span class="ans-tag">[7]</span> <strong>sp_ Öneki:</strong> SQL Server <code>sp_</code> ile başlayan bir prosedür çağrıldığında önce aktif veritabanına değil, her zaman <code>master</code> sistem veritabanına bakar. Bu durum gereksiz arama maliyeti ve isim çakışması yaratır.</div>
+    </div>
+  </div>
+
+  <!-- CEVAP 3 -->
+  <div class="ans-card">
+    <h3><span>SORU 3 — Scalar UDF &amp; Inline TVF</span><span>10 Puan</span></h3>
+    <div class="ans-grid">
+      <div class="ans-item"><span class="ans-tag">[1]</span> <span class="ans-code">RETURNS</span> &nbsp;<span class="ans-tag">[2]</span> <span class="ans-code">RETURN @Fiyat * 1.20</span> &nbsp;<span class="ans-tag">[3]</span> <span class="ans-code">dbo.fn_KdvliFiyat(BirimFiyat)</span> <span class="why">→ Scalar UDF çağrılırken şema adı (<code>dbo.</code>) zorunludur!</span></div>
+      <div class="ans-item"><span class="ans-tag">[4]</span> <span class="ans-code">TABLE</span> &nbsp;<span class="ans-tag">[5]</span> <span class="ans-code">RETURN</span> &nbsp;<span class="ans-tag">[6]</span> <span class="ans-code">KategoriID = @KategoriID AND AktifMi = 1</span></div>
+      <div class="ans-item"><span class="ans-tag">[7]</span> <span class="ans-code">dbo.fn_KategoriUrunleri(1)</span> <span class="why">→ Tablo döndüren fonksiyonlar <code>EXEC</code> ile değil, <code>FROM</code> satırında tablo gibi çağrılır.</span></div>
+    </div>
+    <div class="trap-note"><strong>⚠️ Puan Kırma Tuzağı:</strong> Inline TVF'de kesinlikle <code>BEGIN ... END</code> bloğu yazılmaz! Doğrudan <code>AS RETURN ( SELECT ... );</code> şeklinde yazılır.</div>
+  </div>
+
+  <!-- CEVAP 4 -->
+  <div class="ans-card">
+    <h3><span>SORU 4 — Multi-Statement TVF Müşteri Segment Raporu</span><span>10 Puan</span></h3>
+    <div class="ans-grid">
+      <div class="ans-item"><span class="ans-tag">[1]</span> <span class="ans-code">@Rapor TABLE</span> &nbsp;<span class="ans-tag">[2]</span> <span class="ans-code">ISNULL(SUM(sd.Adet * sd.BirimFiyat), 0)</span></div>
+      <div class="ans-item"><span class="ans-tag">[3]</span> <span class="ans-code">ISNULL(SUM(sd.Adet * sd.BirimFiyat), 0) &gt;= 15000</span></div>
+      <div class="ans-item"><span class="ans-tag">[4]</span> <span class="ans-code">s.Durum &lt;&gt; N'İptal'</span> <span class="why">→ Filtre <code>WHERE</code> yerine <code>LEFT JOIN ... ON</code> içine yazılır ki hiç siparişi olmayan müşteriler rapordan düşmesin!</span></div>
+      <div class="ans-item"><span class="ans-tag">[5]</span> <span class="ans-code">GROUP BY m.MusteriID, m.Ad, m.Soyad</span> &nbsp;<span class="ans-tag">[6]</span> <span class="ans-code">RETURN</span> (yanına değer yazılmaz!)</div>
+      <div class="ans-item"><span class="ans-tag">[7]</span> <strong>Neden DML/TRY-CATCH Yasak &amp; Performans:</strong> Fonksiyonlar <code>SELECT/WHERE</code> içinde çalıştığı için veritabanında yan etki (kalıcı değişiklik) yapamazlar. Büyük tablolarda <strong>Inline TVF</strong> tercih edilir; çünkü Optimizer sorguyu ana sorguyla birleştirip indeksleri kullanır (Multi-Statement TVF tablo değişkeni <code>@Rapor</code> için istatistik tutmadığından yavaş kalır).</div>
+    </div>
+  </div>
+
+  <!-- CEVAP 5 & 6 -->
+  <div class="ans-card">
+    <h3><span>SORU 5 &amp; SORU 6 — Index Mimarisi, Covering, SARGable ve Filtered Index</span><span>20 Puan</span></h3>
+    <div class="ans-grid">
+      <div class="ans-item"><strong>Soru 5:</strong> <span class="ans-tag">[1]</span> <span class="ans-code">NONCLUSTERED</span> &nbsp;<span class="ans-tag">[2]</span> <span class="ans-code">SiparisTarihi ASC</span> &nbsp;<span class="ans-tag">[3]</span> <span class="ans-code">INCLUDE</span> &nbsp;<span class="ans-tag">[4]</span> <span class="ans-code">MusteriID, KargoUcreti</span> (<code>SiparisID</code> zaten Clustered PK olduğu için yaprakta otomatik vardır).</div>
+      <div class="ans-item"><strong>Soru 5 [5]:</strong> Fiziksel sıralamayı belirlediği için en fazla <strong>1 adet Clustered Index</strong> olabilir. Olmayan tabloya <strong>Heap (Yığın)</strong> denir (aramalar <code>Table Scan</code> olur).</div>
+      <div class="ans-item"><strong>Soru 5 [6]:</strong> <strong>En Sol Kolon Kuralı (Left-Most Prefix Rule)</strong>. İndeks önce <code>KategoriID</code>'ye göre dizildiği için filtrede ilk kolon yoksa <code>Index Seek</code> yapılamaz, <code>Index Scan</code> yapılır.</div>
+      <div class="ans-item"><strong>Soru 6:</strong> <span class="ans-tag">[1]</span> <span class="ans-code">SiparisTarihi &gt;= '2026-01-01' AND SiparisTarihi &lt; '2027-01-01'</span> &nbsp;<span class="ans-tag">[2]</span> <span class="ans-code">Durum = N'İptal'</span></div>
+      <div class="ans-item"><strong>Soru 6 Index:</strong> <span class="ans-tag">[3]</span> <span class="ans-code">SiparisTarihi</span> &nbsp;<span class="ans-tag">[4]</span> <span class="ans-code">MusteriID</span> &nbsp;<span class="ans-tag">[5]</span> <span class="ans-code">Durum = N'İptal'</span></div>
+      <div class="ans-item"><strong>Soru 6 [6]:</strong> <code>logical reads</code>, sorgunun RAM (Buffer Pool) üzerinden okuduğu toplam <strong>8 KB veri sayfası (Page)</strong> sayısını gösterir.</div>
+    </div>
+  </div>
+
+  <!-- CEVAP 7 & 8 -->
+  <div class="ans-card">
+    <h3><span>SORU 7 &amp; SORU 8 — DML Tetikleyicileri (AFTER &amp; INSTEAD OF)</span><span>20 Puan</span></h3>
+    <div class="ans-grid">
+      <div class="ans-item"><strong>Soru 7A:</strong> <span class="ans-tag">[1]</span> <span class="ans-code">AFTER UPDATE</span> &nbsp;<span class="ans-tag">[2]</span> <span class="ans-code">UPDATE(BirimFiyat)</span> &nbsp;<span class="ans-tag">[3]</span> <span class="ans-code">d.BirimFiyat</span> (eski) &nbsp;<span class="ans-tag">[4]</span> <span class="ans-code">i.BirimFiyat</span> (yeni) &nbsp;<span class="ans-tag">[5]</span> <span class="ans-code">DELETED</span> &nbsp;<span class="ans-tag">[6]</span> <span class="ans-code">i.BirimFiyat &lt;&gt; d.BirimFiyat</span></div>
+      <div class="ans-item"><strong>Soru 7B:</strong> <span class="ans-tag">[7]</span> <span class="ans-code">INSTEAD OF DELETE</span> (asıl DELETE komutunu baypas eder; çok tablolu VIEW'larda da yalnızca INSTEAD OF çalışır) &nbsp;<span class="ans-tag">[8]</span> <span class="ans-code">DELETED</span></div>
+      <div class="ans-item"><strong>Soru 8:</strong> <span class="ans-tag">[1]</span> <span class="ans-code">SUM(Adet)</span> &nbsp;<span class="ans-tag">[2]</span> <span class="ans-code">INSERTED</span> &nbsp;<span class="ans-tag">[3]</span> <span class="ans-code">u.StokMiktari &lt; s.ToplamAdet</span> &nbsp;<span class="ans-tag">[4]</span> <span class="ans-code">@@ROWCOUNT &gt; 0</span> &nbsp;<span class="ans-tag">[5]</span> <span class="ans-code">ROLLBACK TRANSACTION</span> &nbsp;<span class="ans-tag">[6]</span> <span class="ans-code">u.StokMiktari = u.StokMiktari - s.ToplamAdet</span></div>
+    </div>
+    <div class="trap-note"><strong>⚠️ Altın Kural:</strong> Trigger içinde asla <code>SELECT @UrunID = UrunID FROM INSERTED</code> gibi tekil değişken ataması yapma! Toplu <code>INSERT/UPDATE/DELETE</code> geldiğinde tek satır dışındakileri kaçırır; daima <code>JOIN</code> ve <code>GROUP BY</code> (Set-Based) kullan.</div>
+  </div>
+
+  <!-- CEVAP 9 & 10 -->
+  <div class="ans-card">
+    <h3><span>SORU 9 &amp; SORU 10 — Transaction, İzolasyon ve Deadlock</span><span>20 Puan</span></h3>
+    <div class="ans-grid">
+      <div class="ans-item"><strong>Soru 9:</strong> <span class="ans-tag">[1]</span> <span class="ans-code">SET XACT_ABORT ON</span> &nbsp;<span class="ans-tag">[2]</span> <span class="ans-code">BEGIN TRANSACTION</span> &nbsp;<span class="ans-tag">[3]</span> <span class="ans-code">UPDLOCK, ROWLOCK</span> &nbsp;<span class="ans-tag">[4]</span> <span class="ans-code">@Bakiye &lt; @Tutar</span> &nbsp;<span class="ans-tag">[5]</span> <span class="ans-code">@@ROWCOUNT</span> &nbsp;<span class="ans-tag">[6]</span> <span class="ans-code">COMMIT TRANSACTION</span> &nbsp;<span class="ans-tag">[7]</span> <span class="ans-code">XACT_STATE() &lt;&gt; 0</span></div>
+      <div class="ans-item"><strong>Soru 10-A:</strong> Açık bir transaction yokken (<code>XACT_STATE() = 0</code>) <code>ROLLBACK</code> çalıştırmak SQL Server'da kendi başına <strong>Error 3903</strong> hatası üretir. <code>&lt;&gt; 0</code> kontrolü yalnızca aktif (<code>1</code>) veya bozulmuş (<code>-1</code>) işlem varken geri alma yapar.</div>
+      <div class="ans-item"><strong>Soru 10-B:</strong> Başka bir işlemin henüz <code>COMMIT</code> etmediği (geri alınma ihtimali olan) geçici veriyi okumaktır. <code>READ UNCOMMITTED</code> izolasyon seviyesi veya <code>WITH (NOLOCK)</code> ipucu buna izin verir.</div>
+      <div class="ans-item"><strong>Soru 10-C:</strong> İçerideki <code>COMMIT</code> sadece sayacı 2'den 1'e düşürür, diske kalıcı yazmaz. En dıştaki <code>ROLLBACK</code> tüm işlem ağacını geri alır; sonuçta <strong><code>@@TRANCOUNT = 0</code></strong> olur ve ekleme <strong>kalıcı olmaz</strong>.</div>
+      <div class="ans-item"><strong>Soru 10-D:</strong> Tüm işlemlerde kaynakları <strong>artan ID sırasıyla</strong> (önce küçük <code>MusteriID</code>, sonra büyük <code>MusteriID</code>) kilitlemek ters yönlü kilit çakışmasını (Deadlock) önler.</div>
+    </div>
+      <div class="explain-wrap">
+      <button type="button" class="btn-explain" onclick="toggleExplain(this)">💡 Çözümü ve Mantığını Göster</button>
+      <div class="explain-box"><strong>Nasıl Yapılır?</strong><br>
+    • <strong>A:</strong> Açık transaction yokken (<code>0</code>) <code>ROLLBACK</code> yazmak <strong>Error 3903</strong> hatası verir.<br>
+    • <strong>B:</strong> Henüz <code>COMMIT</code> edilmemiş geçici veriyi okumaktır. <code>READ UNCOMMITTED</code> / <code>WITH (NOLOCK)</code> buna izin verir.<br>
+    • <strong>C:</strong> İçerideki <code>COMMIT</code> sadece sayacı 2->1 yapar; en dıştaki <code>ROLLBACK</code> her şeyi geri alır, <code>@@TRANCOUNT = 0</code> olur ve veri kalıcı olmaz.<br>
+    • <strong>D:</strong> Satırları <strong>artan ID sırasıyla</strong> (önce küçük ID, sonra büyük ID) kilitlemek Deadlock riskini önler.</div>
+    </div>
+  </div>
+
+
+<script>
+  function normalizeSql(str) {
+    return str
+      .trim()
+      .replace(/;+$/, "")
+      .replace(/\s+/g, " ")
+      .replace(/\s*([=<>(),+\-*])\s*/g, "$1")
+      .toUpperCase();
+  }
+
+  function updateScore() {
+    var inputs = document.querySelectorAll(".blank-input");
+    var total = inputs.length;
+    var ok = 0;
+    inputs.forEach(function(inp) {
+      if (inp.classList.contains("correct")) ok++;
+    });
+    document.getElementById("scorePill").textContent = "Doğru: " + ok + " / " + total;
+    var pct = total > 0 ? Math.round((ok / total) * 100) : 0;
+    document.getElementById("pctPill").textContent = "%" + pct + " Tamamlandı";
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    var inputs = document.querySelectorAll(".blank-input");
+    inputs.forEach(function(inp) {
+      inp.addEventListener("input", function() {
+        var val = normalizeSql(inp.value);
+        if (!val) {
+          inp.classList.remove("correct");
+          updateScore();
+          return;
+        }
+        var rawAns = inp.getAttribute("data-ans") || "";
+        var list = rawAns.split("|").map(normalizeSql);
+        if (list.indexOf(val) !== -1) {
+          inp.classList.add("correct");
+        } else {
+          inp.classList.remove("correct");
+        }
+        updateScore();
+      });
+    });
+    updateScore();
+  });
+
+  function toggleExplain(btn) {
+    var box = btn.nextElementSibling;
+    var isOpen = box.classList.toggle("open");
+    btn.textContent = isOpen ? "🙈 Çözümü Gizle" : "💡 Çözümü ve Mantığını Göster";
+  }
+
+  function resetExam() {
+    document.querySelectorAll(".blank-input").forEach(function(inp) {
+      inp.value = "";
+      inp.classList.remove("correct");
+    });
+    document.querySelectorAll(".short-input").forEach(function(inp) {
+      inp.value = "";
+    });
+    document.querySelectorAll(".explain-box.open").forEach(function(box) {
+      box.classList.remove("open");
+      box.previousElementSibling.textContent = "💡 Çözümü ve Mantığını Göster";
+    });
+    updateScore();
+  }
+</script>
+</body>
+
+</html>
